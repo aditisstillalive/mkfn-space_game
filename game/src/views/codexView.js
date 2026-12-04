@@ -10,7 +10,7 @@ import { paintBody } from '../art/planetPainter.js';
 import { drawSiteGlyph } from '../art/siteGlyph.js';
 import { drawStatusRail, RAIL_HEIGHT } from '../ui/statusRail.js';
 import { drawLogPanel } from '../ui/logPanel.js';
-import { COLORS, panel, text } from '../ui/widgets.js';
+import { COLORS, FONT, panel, text, wrapLines } from '../ui/widgets.js';
 
 export function drawCodex(ctx, state, view, time) {
   ctx.drawImage(paintBackdrop(777, '#4a2f6a', VIEW.width, VIEW.height), 0, 0);
@@ -41,8 +41,10 @@ export function drawCodex(ctx, state, view, time) {
         ctx.fill();
       }
       ctx.drawImage(paintBody(cls.id, 1000 + i * 37, r), mid - r, cy + 42 - r, r * 2, r * 2);
-      text(ctx, cls.name, mid, cy + 92, { size: 10, align: 'center', weight: 'bold', color: COLORS.ink, maxWidth: cw - 6 });
-      text(ctx, `x${count} · ${cls.data} base`, mid, cy + 105, { size: 9, align: 'center', color: COLORS.teal });
+      // Long class names take two lines rather than an ellipsis.
+      const lines = wrapLines(ctx, cls.name, cw - 6, `bold 10px ${FONT}`);
+      lines.forEach((line, k) => text(ctx, line, mid, cy + (lines.length > 1 ? 85 : 92) + k * 11, { size: 10, align: 'center', weight: 'bold', color: COLORS.ink, maxWidth: cw - 4 }));
+      text(ctx, `x${count} · ${cls.data} base`, mid, cy + 107, { size: 9, align: 'center', color: COLORS.teal });
     } else {
       ctx.fillStyle = '#121a28';
       ctx.beginPath();
@@ -54,7 +56,7 @@ export function drawCodex(ctx, state, view, time) {
       ctx.setLineDash([]);
       text(ctx, '?', mid, cy + 49, { size: 22, align: 'center', weight: 'bold', color: '#2f3d55' });
       text(ctx, 'UNKNOWN', mid, cy + 92, { size: 10, align: 'center', color: COLORS.faint });
-      text(ctx, REGIONS[cls.region].name, mid, cy + 105, { size: 9, align: 'center', color: `${REGIONS[cls.region].tint}aa`, maxWidth: cw - 6 });
+      text(ctx, REGIONS[cls.region].name, mid, cy + 107, { size: 9, align: 'center', color: `${REGIONS[cls.region].tint}aa`, maxWidth: cw - 6 });
     }
   });
 

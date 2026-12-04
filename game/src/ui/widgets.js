@@ -49,6 +49,18 @@ export function fit(ctx, value, width) {
   return `${s}…`;
 }
 
+/** Split `value` into at most `max` lines no wider than `width` in `font`, breaking at spaces. */
+export function wrapLines(ctx, value, width, font, max = 2) {
+  ctx.font = font;
+  const lines = [];
+  for (const word of value.split(' ')) {
+    const last = lines.length - 1;
+    if (last >= 0 && (ctx.measureText(`${lines[last]} ${word}`).width <= width || lines.length >= max)) lines[last] += ` ${word}`;
+    else lines.push(word);
+  }
+  return lines;
+}
+
 /** Word-wrap `value` into lines no wider than `width`; returns the y after the last line. */
 export function wrap(ctx, value, x, y, width, lineHeight, opts = {}) {
   ctx.font = `${opts.weight ?? 'normal'} ${opts.size ?? 13}px ${FONT}`;
