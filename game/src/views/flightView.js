@@ -21,7 +21,7 @@ import { drawStatusRail, RAIL_HEIGHT } from '../ui/statusRail.js';
 import { drawLogPanel } from '../ui/logPanel.js';
 import { drawContractsPanel } from '../ui/contractsPanel.js';
 import { drawDiscoveryCard } from '../ui/discoveryCard.js';
-import { COLORS, keycap, panel, text } from '../ui/widgets.js';
+import { COLORS, FONT, keycap, panel, text } from '../ui/widgets.js';
 
 const CENTER = { x: 478, y: 430 };
 const SIDE_X = 962;
@@ -210,7 +210,8 @@ function drawWorld(ctx, state, body, toScreen, zoom, time, stats) {
     ctx.setLineDash([]);
   }
   // Label.
-  const ly = s.y + r * (body.rings ? 1.05 : 1) + (state.scan.target === body ? 44 : 18);
+  // Ringed worlds push the label out past the rings' lower limb.
+  const ly = s.y + r * (body.rings ? 1.45 : 1) + (state.scan.target === body ? 44 : 18);
   if (body.scanned) {
     text(ctx, cls.name.toUpperCase(), s.x, ly, { size: 12, align: 'center', weight: 'bold', color: COLORS.teal });
     const open = body.sites.filter((x) => !x.probed).length;
@@ -273,12 +274,20 @@ function drawScanBeam(ctx, state, s, toScreen, zoom, time) {
   const rx = b.x + k + 22;
   const ry = b.y - 26;
   const label = state.scan.active ? `SCANNING ${Math.round(progress * 100)}%` : 'HOLD SPACE TO SCAN';
+  // A dark plate keeps the readout legible over rings and cloud bands.
+  ctx.fillStyle = 'rgba(6,10,20,0.72)';
+  ctx.fillRect(rx - 6, ry - 16, 172, 66);
   text(ctx, label, rx, ry, { size: 13, weight: 'bold', color: COLORS.teal });
   const lines = [`MASS ${(body.radius / 10).toFixed(1)} E`, `ALBEDO ${((body.seed % 90) / 100 + 0.1).toFixed(2)}`, `CLASS ${cls.name.toUpperCase()}`];
+  // Each line decodes in turn: settled characters in colour, the rest a dim cipher still resolving.
   for (let i = 0; i < lines.length; i += 1) {
     const shown = Math.max(0, Math.min(lines[i].length, Math.floor((progress * 3 - i) * lines[i].length)));
-    const scrambled = lines[i].slice(0, shown) + '▒▓░▒▓░▒▓░▒▓░▒▓░▒▓░▒▓░'.slice(0, Math.max(0, lines[i].length - shown));
-    text(ctx, scrambled, rx, ry + 16 + i * 14, { size: 11, color: i === 2 ? COLORS.amberSoft : COLORS.blue });
+    const settled = lines[i].slice(0, shown);
+    text(ctx, settled, rx, ry + 16 + i * 14, { size: 11, color: i === 2 ? COLORS.amberSoft : COLORS.blue });
+    if (shown < lines[i].length) {
+      const cipher = '▒░▓░▒▒░▓▒░░▒▓░▒░▓▒░▒▒░'.slice((Math.floor(time * 12) + i * 5) % 6).slice(0, lines[i].length - shown);
+      text(ctx, cipher, rx + ctx.measureText(settled).width, ry + 16 + i * 14, { size: 11, color: 'rgba(143,196,255,0.35)' });
+    }
   }
 }
 
@@ -398,6 +407,28 @@ function drawMinimap(ctx, state, system, x, y, w, h, time) {
   text(ctx, `WORLDS ${charted}/${system.bodies.length} CHARTED · SITES ${probed}/${sites}`, x + 12, y + h - 10, { size: 11, weight: 'bold', color: charted === system.bodies.length ? COLORS.teal : COLORS.ink });
 }
 
+/** The voyage's goal as a high-contrast chip at the top of the view, an amber pip pointing east. */
+function drawGoal(ctx, label, cx, y, time) {
+  ctx.font = `bold 15px ${FONT}`;
+  const w = ctx.measureText(label).width + 58;
+  const x = cx - w / 2;
+  ctx.fillStyle = 'rgba(6,10,20,0.96)';
+  ctx.fillRect(x, y, w, 28);
+  ctx.strokeStyle = COLORS.amber;
+  ctx.lineWidth = 1.5;
+  ctx.strokeRect(x + 0.5, y + 0.5, w - 1, 27);
+  text(ctx, label, x + 14, y + 19, { size: 15, weight: 'bold', color: COLORS.amberSoft });
+  // The east pip: a pulsing amber arrowhead, the way to go.
+  const px = x + w - 24 + Math.sin(time * 4) * 2;
+  ctx.fillStyle = COLORS.amber;
+  ctx.beginPath();
+  ctx.moveTo(px + 9, y + 14);
+  ctx.lineTo(px - 3, y + 6);
+  ctx.lineTo(px - 3, y + 22);
+  ctx.closePath();
+  ctx.fill();
+}
+
 function drawTelemetry(ctx, state, stats, x, y, time) {
   const ship = state.ship;
   const w = 470;
@@ -408,7 +439,8 @@ function drawTelemetry(ctx, state, stats, x, y, time) {
   const toGo = Math.round(Math.hypot(lantern.x - here.x, lantern.y - here.y));
   const open = here.bodies.filter((b) => !b.scanned).length;
   const next = here.lantern ? 'SCAN THE LANTERN' : open > 0 ? `${open} UNCHARTED HERE` : 'ALL CHARTED · JUMP [M]';
-  panel(ctx, x, y, w, h, `TELEMETRY · LANTERN ${toGo} u EAST · ${next}`);
+  panel(ctx, x, y, w, h, `TELEMETRY · ${next}`);
+  drawGoal(ctx, here.lantern ? 'GOAL: SCAN THE LANTERN' : `GOAL: LANTERN ${toGo} u EAST`, 667, RAIL_HEIGHT + 12, time);
   const speed = Math.hypot(ship.vx, ship.vy);
   const heading = ((ship.angle * 180) / Math.PI + 450) % 360;
   const starDist = Math.hypot(ship.x, ship.y);

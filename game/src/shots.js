@@ -198,9 +198,10 @@ function stageCover(controller) {
     trail: [],
   });
   view.particles = createParticles();
-  // Drift in under scan, then light the main drive for the last half second.
-  for (let i = 0; i < 300 && !target.scanned && state.scan.progress < 0.5; i += 1) controller.stepVoyage({ ...IDLE, scan: true });
-  for (let i = 0; i < 30 && !target.scanned; i += 1) controller.stepVoyage({ ...IDLE, thrust: true, scan: true });
+  // Drift in under scan, then light the main drive until the decode is about 70% through:
+  // two readings settled, the class line still resolving.
+  for (let i = 0; i < 300 && !target.scanned && state.scan.progress < 0.45; i += 1) controller.stepVoyage({ ...IDLE, scan: true });
+  for (let i = 0; i < 30 && !target.scanned && state.scan.progress < 0.7; i += 1) controller.stepVoyage({ ...IDLE, thrust: true, scan: true });
   if (state.card) state.card.age = 1.2;
   view.zoom = 0.74;
   view.snap = true;
