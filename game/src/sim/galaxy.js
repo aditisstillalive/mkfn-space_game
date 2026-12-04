@@ -12,6 +12,9 @@ export const CHART = { width: 2200, height: 1300, systems: 64, hiddenShare: 0.22
 const HOME = { x: 130, y: 650 };
 const LANTERN = { x: 2080, y: 640 };
 const MIN_GAP = 92;
+// Stars stay clear of the chart's top band (region names and yields) and its bottom edge (prices).
+const EDGE_Y = { top: 150, bottom: 1210 };
+const clampY = (y) => Math.min(EDGE_Y.bottom, Math.max(EDGE_Y.top, y));
 
 function placeSystems(rand) {
   const points = [{ x: HOME.x, y: HOME.y, spine: true }];
@@ -23,7 +26,7 @@ function placeSystems(rand) {
     const heading = toward + rand.range(-0.75, 0.75);
     const step = rand.range(130, 185);
     x += Math.cos(heading) * step;
-    y = Math.min(1180, Math.max(120, y + Math.sin(heading) * step));
+    y = clampY(y + Math.sin(heading) * step);
     points.push({ x, y, spine: true });
   }
   points.push({ x: LANTERN.x, y: LANTERN.y, spine: true, lantern: true });
@@ -34,7 +37,7 @@ function placeSystems(rand) {
     const px = rand.range(80, CHART.width - 80);
     const t = px / CHART.width;
     const halfHeight = 250 + Math.sin(t * Math.PI) * 360;
-    const py = CHART.height / 2 + rand.range(-halfHeight, halfHeight);
+    const py = clampY(CHART.height / 2 + rand.range(-halfHeight, halfHeight));
     if (points.every((p) => Math.hypot(p.x - px, p.y - py) >= MIN_GAP)) points.push({ x: px, y: py, spine: false });
   }
   return points;

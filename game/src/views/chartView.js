@@ -17,6 +17,11 @@ const MAP = { x: 12, y: RAIL_HEIGHT + 8, w: 936, h: 560 };
 const SCALE = Math.min(MAP.w / CHART.width, MAP.h / CHART.height);
 const OFFSET_Y = MAP.y + (MAP.h - CHART.height * SCALE) / 2;
 
+/** True when a point on the chart sits close enough to the region header band to crowd it. */
+function nearTop(p) {
+  return p.y < MAP.y + 110;
+}
+
 export function chartToScreen(system) {
   return { x: MAP.x + system.x * SCALE, y: OFFSET_Y + system.y * SCALE };
 }
@@ -120,7 +125,7 @@ export function drawChart(ctx, state, view, time) {
     ctx.lineDashOffset = 0;
     // The price tag sits above the target, clear of the route line and the other labels.
     const mx = Math.min(MAP.x + MAP.w - 80, Math.max(MAP.x + 80, tp.x));
-    const my = tp.y - 30;
+    const my = nearTop(tp) ? tp.y + 36 : tp.y - 30;
     ctx.fillStyle = 'rgba(6,10,20,0.85)';
     ctx.fillRect(mx - 74, my - 14, 148, 20);
     text(ctx, `−${Math.round(cost.fuel)} FUEL · ${Math.round(cost.days)} DAYS`, mx, my + 1, { size: 11, align: 'center', weight: 'bold', color: cost.ok ? COLORS.teal : COLORS.red });
@@ -174,9 +179,11 @@ export function drawChart(ctx, state, view, time) {
     if (s.visited || known || s.lantern || inRange || s === target) text(ctx, label, flip ? p.x - r - 5 : p.x + r + 5, p.y - 4, { align: flip ? 'right' : 'left', size: s.lantern ? 12 : 10, weight: s.lantern ? 'bold' : 'normal', color: s.lantern ? COLORS.amberSoft : s.visited ? COLORS.ink : known ? '#9df0ff' : COLORS.dim });
   }
 
-  // Ship marker on the current system.
+  // Ship marker on the current system: above the star, or below it when the region band is close.
+  const below = nearTop(hp);
   ctx.save();
-  ctx.translate(hp.x, hp.y - 16);
+  ctx.translate(hp.x, below ? hp.y + 16 : hp.y - 16);
+  if (below) ctx.scale(1, -1);
   ctx.fillStyle = COLORS.amber;
   ctx.beginPath();
   ctx.moveTo(0, 8);
@@ -185,7 +192,7 @@ export function drawChart(ctx, state, view, time) {
   ctx.closePath();
   ctx.fill();
   ctx.restore();
-  text(ctx, 'TALLYHAND', hp.x, hp.y - 22, { size: 10, align: 'center', weight: 'bold', color: COLORS.amber });
+  text(ctx, 'TALLYHAND', hp.x, below ? hp.y + 32 : hp.y - 22, { size: 10, align: 'center', weight: 'bold', color: COLORS.amber });
   ctx.restore();
 
   drawVoyageStrip(ctx, state, 12, MAP.y + MAP.h + 8, 936, VIEW.height - (MAP.y + MAP.h + 8) - 10);
