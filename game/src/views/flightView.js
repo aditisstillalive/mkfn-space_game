@@ -112,6 +112,7 @@ export function drawFlight(ctx, state, view, time) {
   }
   drawParticles(ctx, view.particles, toScreen, zoom);
 
+  drawPopups(ctx, state, toScreen, zoom);
   const s = toScreen(ship.x, ship.y);
   if (state.scan.target) drawScanBeam(ctx, state, s, toScreen, zoom, time);
   drawVelocity(ctx, ship, s);
@@ -161,8 +162,25 @@ function drawWorld(ctx, state, body, toScreen, zoom, time, stats) {
   const s = toScreen(p.x, p.y);
   const r = body.radius * zoom;
   if (s.x < -r * 3 || s.y < -r * 3 || s.x > VIEW.width + r * 3 || s.y > VIEW.height + r * 3) return;
-  drawBody(ctx, body, s.x, s.y, r, Math.atan2(-p.y, -p.x));
   const cls = BODY_CLASS_BY_ID[body.classId];
+  const light = Math.atan2(-p.y, -p.x);
+  // Giants keep a few small moons: scenery that makes a giant read as a place with its own system.
+  const moons = cls.family === 'giant' ? 1 + (body.seed % 3) : 0;
+  const moonAt = (m) => {
+    const a = time * (0.25 + m * 0.11) + body.seed * 0.001 + m * 2.1;
+    const d = r * (body.rings ? 2.6 : 1.7) + m * r * 0.55;
+    return { x: s.x + Math.cos(a) * d, y: s.y + Math.sin(a) * d * 0.45, behind: Math.sin(a) < 0, size: Math.max(3, r * (0.09 + m * 0.03)) };
+  };
+  const moonBody = (m) => ({ classId: m % 2 ? 'frost' : 'chalk', seed: body.seed + m * 101, rings: false, id: `${body.id}-moon${m}` });
+  for (let m = 0; m < moons; m += 1) {
+    const mo = moonAt(m);
+    if (mo.behind) drawBody(ctx, moonBody(m), mo.x, mo.y, mo.size, light);
+  }
+  drawBody(ctx, body, s.x, s.y, r, light);
+  for (let m = 0; m < moons; m += 1) {
+    const mo = moonAt(m);
+    if (!mo.behind) drawBody(ctx, moonBody(m), mo.x, mo.y, mo.size, light);
+  }
   // Sites on charted worlds: probed ones show their glyph, the rest blink.
   if (body.scanned) {
     for (const site of body.sites) {
@@ -261,6 +279,23 @@ function drawScanBeam(ctx, state, s, toScreen, zoom, time) {
     const shown = Math.max(0, Math.min(lines[i].length, Math.floor((progress * 3 - i) * lines[i].length)));
     const scrambled = lines[i].slice(0, shown) + '▒▓░▒▓░▒▓░▒▓░▒▓░▒▓░▒▓░'.slice(0, Math.max(0, lines[i].length - shown));
     text(ctx, scrambled, rx, ry + 16 + i * 14, { size: 11, color: i === 2 ? COLORS.amberSoft : COLORS.blue });
+  }
+}
+
+/** Finds land: a burst ring expands off the world and the payout floats up from it. */
+function drawPopups(ctx, state, toScreen, zoom) {
+  for (const popup of state.popups ?? []) {
+    const p = toScreen(popup.x, popup.y);
+    const k = popup.age / 3;
+    ctx.strokeStyle = popup.color;
+    ctx.globalAlpha = Math.max(0, 1 - k * 2.2);
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y + popup.ring * zoom, (popup.ring + popup.age * 260) * zoom, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.globalAlpha = Math.max(0, 1 - k * k);
+    text(ctx, popup.label, p.x, p.y - 14 - popup.age * 26, { size: 15, weight: 'bold', align: 'center', color: popup.color });
+    ctx.globalAlpha = 1;
   }
 }
 
@@ -367,7 +402,13 @@ function drawTelemetry(ctx, state, stats, x, y, time) {
   const ship = state.ship;
   const w = 470;
   const h = 120;
-  panel(ctx, x, y, w, h, 'FLIGHT TELEMETRY');
+  // The goal, always in view: how far the Lantern lies, and what the next move should be.
+  const here = currentSystem(state);
+  const lantern = state.galaxy.systems.find((sys) => sys.lantern);
+  const toGo = Math.round(Math.hypot(lantern.x - here.x, lantern.y - here.y));
+  const open = here.bodies.filter((b) => !b.scanned).length;
+  const next = here.lantern ? 'SCAN THE LANTERN' : open > 0 ? `${open} UNCHARTED HERE` : 'ALL CHARTED · JUMP [M]';
+  panel(ctx, x, y, w, h, `TELEMETRY · LANTERN ${toGo} u EAST · ${next}`);
   const speed = Math.hypot(ship.vx, ship.vy);
   const heading = ((ship.angle * 180) / Math.PI + 450) % 360;
   const starDist = Math.hypot(ship.x, ship.y);

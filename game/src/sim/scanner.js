@@ -82,11 +82,19 @@ export function completeScan(state, body) {
   state.scan.progress = 0;
   state.scan.target = null;
   const first = seen === 0;
+  const at = bodyPosition(body);
+  addPopup(state, at.x, at.y - body.radius, first ? `★ NEW KIND +${data} DATA` : `+${data} DATA`, first ? '#ffd36b' : '#7dffcf', body.radius);
   state.card = { kind: 'body', bodyId: body.id, classId: cls.id, name: body.name, title: cls.name, data, novelty, first, sites: body.sites.length, traits: bodyTraits(body), note: cls.note, age: 0 };
   addLog(state, first ? 'first' : 'discovery', `${first ? 'NEW KIND' : 'Charted'} ${cls.name} — ${body.name} +${data} DATA${body.sites.length ? ` · ${body.sites.length} site${body.sites.length > 1 ? 's' : ''}` : ''}`);
   state.events.push(first ? 'first' : 'discovery');
   noteContractEvent(state, { type: 'scan', family: cls.family, classId: cls.id, first });
   if (cls.id === 'lantern') state.ending = 'lantern';
+}
+
+/** A floating label and burst ring over a find, drawn by views/flightView.js. */
+export function addPopup(state, x, y, label, color, ring) {
+  state.popups ??= [];
+  state.popups.push({ x, y, label, color, ring, age: 0 });
 }
 
 // ---- probes ----
@@ -195,6 +203,8 @@ export function resolveSite(state, body, index) {
       effect = `FREE ${mod.name.toUpperCase()} MK${state.modules[mod.id]}`;
     }
   }
+  const at = bodyPosition(body);
+  addPopup(state, at.x, at.y, `${anomaly.name.toUpperCase()} +${data}${effect ? ` · ${effect}` : ''}`, '#d8a6ff', body.radius * 0.5);
   state.card = { kind: 'site', bodyId: body.id, anomalyId: anomaly.id, name: body.name, title: anomaly.name, data, first: seen === 0, effect, note: anomaly.note, traits: [], age: 0 };
   addLog(state, 'site', `Probe: ${anomaly.name} on ${body.name} +${data} DATA${effect ? ` · ${effect}` : ''}`);
   state.events.push('site');

@@ -53,6 +53,7 @@ export function performJump(state, target) {
   state.scan.target = null;
   state.scan.progress = 0;
   state.probesInFlight = [];
+  state.popups = [];
   state.fx.jumpFlash = 1;
   addLog(state, 'jump', `Jumped to ${target.name} (${REGIONS[target.region].name}) −${Math.round(cost.fuel)} FUEL, ${Math.round(cost.days)} d`);
   if (firstVisit) noteContractEvent(state, { type: 'enter', region: target.region });

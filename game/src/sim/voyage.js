@@ -25,6 +25,7 @@ export function createVoyage(seed) {
     log: [],
     scan: { target: null, progress: 0, active: false },
     probesInFlight: [],
+    popups: [],
     card: null,
     events: [],
     fx: { jumpFlash: 0, hit: 0, reactorPulse: 0, chartPing: 0 },

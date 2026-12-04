@@ -46,10 +46,12 @@ function showiness(body) {
 function surveySystem(controller, skip = null) {
   const state = controller.state;
   // Known kinds first, new kinds last: the freshest card on screen is a first of its kind.
-  const left = () => currentSystem(state).bodies.filter((b) => !b.scanned && b !== skip && b.classId !== 'lantern');
+  const tried = new Set();
+  const left = () => currentSystem(state).bodies.filter((b) => !b.scanned && !tried.has(b) && b !== skip && b.classId !== 'lantern');
   for (let next = left(); next.length > 0 && !state.ending; next = left()) {
     const rank = (b) => (state.codex[b.classId] ? 0 : next.filter((o) => o.classId === b.classId).length > 1 ? 1 : 2);
     const body = [...next].sort((a, b) => rank(a) - rank(b))[0];
+    tried.add(body);
     surveyBody(controller, body);
     probeSites(controller);
   }
@@ -142,8 +144,8 @@ export function stageShot(name, controller) {
   playVoyage(controller, name === 'end' ? 30 : 6);
   const state = controller.state;
   // Leave the last system half-surveyed and the card from its best find on screen.
-  if (name === 'cover' || name === 'end') stageCover(controller);
-  else surveySystem(controller);
+  // Every scene shares the cover's moment, so the four shots show one voyage at one time.
+  stageCover(controller);
   view.time = 3.1;
   if (name === 'chart') {
     view.screen = 'chart';

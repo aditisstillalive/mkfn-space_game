@@ -7,7 +7,9 @@ cd "$(dirname "$0")/.."
 raw=$(mktemp -d)
 mapfile -t names < <(python3 -I -c "import json;[print(s['name']) for s in json.load(open('shots.json'))]")
 mapfile -t queries < <(python3 -I -c "import json;[print('/'+s['query']) for s in json.load(open('shots.json'))]")
-node ~/.makefun/judge-check.mjs game "${queries[@]}" --shots "$raw" --size 1280x800 --wait "${WAIT:-6000}"
+# JUDGE=xvfb runs the same check in a headed browser under Xvfb (for hosts where headless stalls).
+if [ "${JUDGE:-}" = xvfb ]; then run=(xvfb-run -a node ~/.makefun/tools/judge-check-xvfb.mjs); else run=(node ~/.makefun/judge-check.mjs); fi
+"${run[@]}" game "${queries[@]}" --shots "$raw" --size 1280x800 --wait "${WAIT:-6000}"
 rm -f screenshots/*
 for i in "${!names[@]}"; do
   src=$(printf '%s/%02d.png' "$raw" $((i + 1)))

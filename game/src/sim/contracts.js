@@ -36,7 +36,13 @@ function makeContract(rand, index) {
 export function createContracts(seed) {
   const rand = createRandom(seed ^ 0x5eed);
   const pool = [];
-  for (let i = 0; i < CONTRACT_POOL_SIZE; i += 1) pool.push({ id: i, have: 0, done: false, ...makeContract(rand, i) });
+  // Draw until the pool holds 30 distinct orders: no contract is posted twice in one voyage.
+  for (let i = 0, tries = 0; pool.length < CONTRACT_POOL_SIZE && tries < 500; tries += 1) {
+    const contract = makeContract(rand, i);
+    if (pool.some((c) => c.text === contract.text)) continue;
+    pool.push({ id: i, have: 0, done: false, ...contract });
+    i += 1;
+  }
   return { pool, active: [0, 1, 2], next: ACTIVE_CONTRACTS, completed: 0 };
 }
 

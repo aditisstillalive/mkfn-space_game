@@ -3,7 +3,7 @@
 // to jump. Hidden systems appear here when a probe recovers a chart fragment.
 import { VIEW } from '../config.js';
 import { REGIONS } from '../data/regions.js';
-import { BODY_CLASS_BY_ID } from '../data/bodyClasses.js';
+import { BODY_CLASSES, BODY_CLASS_BY_ID } from '../data/bodyClasses.js';
 import { paintBackdrop } from '../art/backdrop.js';
 import { CHART } from '../sim/galaxy.js';
 import { shipStats } from '../sim/shipStats.js';
@@ -118,8 +118,9 @@ export function drawChart(ctx, state, view, time) {
     ctx.stroke();
     ctx.setLineDash([]);
     ctx.lineDashOffset = 0;
-    const mx = (hp.x + tp.x) / 2;
-    const my = (hp.y + tp.y) / 2 - 10;
+    // The price tag sits above the target, clear of the route line and the other labels.
+    const mx = Math.min(MAP.x + MAP.w - 80, Math.max(MAP.x + 80, tp.x));
+    const my = tp.y - 30;
     ctx.fillStyle = 'rgba(6,10,20,0.85)';
     ctx.fillRect(mx - 74, my - 14, 148, 20);
     text(ctx, `−${Math.round(cost.fuel)} FUEL · ${Math.round(cost.days)} DAYS`, mx, my + 1, { size: 11, align: 'center', weight: 'bold', color: cost.ok ? COLORS.teal : COLORS.red });
@@ -164,6 +165,11 @@ export function drawChart(ctx, state, view, time) {
     }
     const known = s.visited || s.charted;
     const label = s.visited ? `${s.name} ${s.bodies.filter((b) => b.scanned).length}/${s.bodies.length}` : known ? `${s.name} ·${s.bodies.length}` : s.lantern ? 'THE LANTERN' : '?';
+    if (inRange && !s.visited && s.id !== here.id && s !== target) {
+      // Every reachable star carries its price: fuel and days are what make a route a choice.
+      const c = jumpCost(state, s);
+      text(ctx, `${Math.round(c.fuel)}F ${Math.round(c.days)}d`, p.x, p.y + r + 13, { size: 9, align: 'center', weight: 'bold', color: c.affordable ? COLORS.amberSoft : COLORS.red });
+    }
     const flip = p.x > MAP.x + MAP.w - 110;
     if (s.visited || known || s.lantern || inRange || s === target) text(ctx, label, flip ? p.x - r - 5 : p.x + r + 5, p.y - 4, { align: flip ? 'right' : 'left', size: s.lantern ? 12 : 10, weight: s.lantern ? 'bold' : 'normal', color: s.lantern ? COLORS.amberSoft : s.visited ? COLORS.ink : known ? '#9df0ff' : COLORS.dim });
   }
@@ -248,5 +254,15 @@ function drawVoyageStrip(ctx, state, x, y, w, h) {
     ctx.fillRect(cx, y + 92, colW - 24, 6);
     ctx.fillStyle = region.tint;
     ctx.fillRect(cx, y + 92, (colW - 24) * (bodies ? charted / bodies : 0), 6);
+    // Kinds native to this region: the reason to go there at all.
+    const native = BODY_CLASSES.filter((c) => c.region === region.id && c.weight > 0);
+    const found = native.filter((c) => state.codex[c.id]).length;
+    text(ctx, `${found}/${native.length} native kinds found`, cx, y + 116, { size: 11, color: found ? COLORS.amberSoft : COLORS.dim });
+    native.forEach((c, k) => {
+      ctx.fillStyle = state.codex[c.id] ? c.colors[1] : 'rgba(255,255,255,0.12)';
+      ctx.beginPath();
+      ctx.arc(cx + 5 + k * 13, y + 131, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+    });
   });
 }

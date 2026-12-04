@@ -138,6 +138,9 @@ export function createController(seed, audio) {
     fx.hit = Math.max(0, fx.hit - dt * 2);
     fx.reactorPulse = Math.max(0, fx.reactorPulse - dt * 1.5);
     fx.chartPing = Math.max(0, fx.chartPing - dt * 0.5);
+    state.popups ??= [];
+    for (const popup of state.popups) popup.age += dt;
+    state.popups = state.popups.filter((popup) => popup.age < 3);
     if (state.card) {
       state.card.age += dt;
       if (state.card.age > CARD_SECONDS) state.card = null;

@@ -79,9 +79,13 @@ cpSync(shots, join(out, 'screenshots'), { recursive: true });
 try {
   const dossier = buildDossier(out, caps);
   writeFileSync(join(out, 'dossier.json'), dossier);
-  const text = Buffer.from(dossier).toString('utf8');
-  const cut = text.includes("[Cut at");
-  console.log(`dossier.json: ${dossier.byteLength} bytes; source text ${cut ? 'was CUT at the cap' : 'fits whole under the cap'}`);
+  // The judge's outline is made from the dossier's text: report whether every source fit whole,
+  // and how much room is left under the text cap for the next revision.
+  const { text } = JSON.parse(Buffer.from(dossier).toString('utf8')) as { text: string };
+  const used = Buffer.byteLength(text);
+  const cut = text.includes('[Cut at');
+  console.log(`dossier.json: ${dossier.byteLength} bytes; source text ${used}/${caps.text_max_bytes} bytes, ${cut ? 'CUT at the cap' : `whole, ${caps.text_max_bytes - used} bytes to spare`}`);
+  if (cut) process.exitCode = 1;
 } catch (err) {
   if (!(err instanceof DossierError)) throw err;
   console.error(`main.ts: buildDossier refused the entry: ${err.message}`);

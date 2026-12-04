@@ -26,9 +26,9 @@ export function drawHangar(ctx, state, view, time) {
   ctx.drawImage(paintBackdrop(4242, '#2a3550', VIEW.width, VIEW.height), 0, 0);
   const stats = shipStats(state);
   // Schematic.
-  const sx = 330;
+  const sx = 300;
   const sy = 290;
-  const scale = 8;
+  const scale = 7;
   panel(ctx, 12, RAIL_HEIGHT + 8, 576, 468, `SURVEY SHIP TALLYHAND · ${installedTiers(state)}/36 MODULE TIERS`);
   ctx.strokeStyle = 'rgba(143,196,255,0.08)';
   for (let gx = 24; gx < 588; gx += 24) {
@@ -74,6 +74,7 @@ export function drawHangar(ctx, state, view, time) {
     ['HULL', `${stats.hull}`],
     ['LIFE SUPPORT', `${stats.missionDays} d`],
   ];
+  text(ctx, `TRADE-OFF: ${Math.floor(state.data)} DATA here, or +${Math.round(state.data * stats.reactorRatio)} FUEL in the reactor`, 26, RAIL_HEIGHT + 400, { size: 11, weight: 'bold', color: COLORS.amber });
   rows.forEach(([k, v], i) => {
     const col = i % 4;
     const row = Math.floor(i / 4);
