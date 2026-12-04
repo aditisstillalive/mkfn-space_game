@@ -1,0 +1,37 @@
+id	name	family	data	region	weight	style	colors	atmo	size	rings	note
+cinder	Cinder Rock	rocky	8	0	10	craters	#3a302b|#6b5a4c|#9c8a76		40|70		Airless, cratered, cooling since the first stars.
+rust	Rust Desert	rocky	10	0	9	desert	#5c2a16|#a8542a|#e0925a	rgba(240,150,90,0.35)	50|80		Iron dunes the size of mountain ranges.
+chalk	Chalk Moon	rocky	7	0	10	craters	#8d8a86|#c6c2bb|#efebe4		30|52		Bright, porous, rings like a bell when probed.
+basalt	Basalt Shelf	rocky	11	0	7	plates	#1f2226|#3c4047|#6f747c	rgba(160,170,190,0.18)	55|85		Hexagonal lava columns crack the whole crust.
+verdant	Verdant Sphere	living	26	1	4	continents	#174a6e|#2f7d3c|#9bbf6a	rgba(120,200,255,0.45)	60|90		Oxygen, oceans, and something photosynthetic.
+tidal	Tidal Ocean	living	18	1	5	ocean	#0b2c4f|#1c5f8f|#7fc4e0	rgba(110,190,255,0.40)	60|92		A single ocean, 300 km deep, never still.
+saltpan	Salt Pan World	rocky	12	1	6	desert	#9b917f|#d8cfbd|#fffaf0	rgba(255,245,220,0.25)	50|75		Dried seas, mirror-white at noon.
+lava	Magma Forge	hot	14	1	6	lava	#1a0d08|#ff5a1f|#ffd36b	rgba(255,110,40,0.35)	45|75		Rivers of rock, glowing on the night side.
+glass	Glassed World	hot	16	2	4	plates	#13302c|#2f8f7c|#b8fff0	rgba(120,255,220,0.22)	45|72		Its surface was melted flat by an ancient flare.
+toxic	Sulfur Hothouse	hot	15	1	5	storm	#5f5216|#b8a12e|#f2e27a	rgba(230,220,90,0.50)	60|88		Acid clouds, 90 atmospheres, 460 degrees.
+fungal	Spore Mantle	living	30	2	3	continents	#3b1d3f|#7e3f86|#e0a0d8	rgba(230,140,230,0.40)	55|85		Violet mycelium wraps every continent.
+canyon	Canyon Labyrinth	rocky	13	1	6	canyons	#3e2418|#8a4c2e|#d9a066	rgba(230,160,110,0.22)	50|80		Rifts 20 km deep spell out the planet's cooling.
+frost	Frost Moon	ice	9	0	9	ice	#5d7a92|#a9c8de|#f2fbff		32|55		Cracked ice over a hidden brine sea.
+glacier	Glacier World	ice	14	1	6	ice	#38607e|#87b6d4|#e5f6ff	rgba(200,235,255,0.35)	55|85		Ice sheets, blue at the edges, kilometres thick.
+nitrogen	Nitrogen Plain	ice	12	2	6	desert	#7f8ea6|#c3cbe0|#fbf6ff	rgba(220,220,255,0.22)	40|65		Geysers of frozen gas plume from the plains.
+comet	Comet Nest	ice	10	2	5	craters	#2a3136|#56646c|#c6dbe4	rgba(160,230,255,0.25)	22|38		A loose clump of comets that never fell in.
+brine	Brine Eye	ice	22	3	3	ocean	#101e33|#2d5f86|#d6efff	rgba(170,220,255,0.30)	42|62		A warm sea showing through a hole in the ice.
+amber	Amber Giant	giant	12	0	8	bands	#6b3d1c|#c88a4b|#f3d6a4	rgba(255,200,140,0.30)	110|150		Banded hydrogen, storms older than empires.
+teal	Teal Ice Giant	giant	13	0	7	bands	#14485a|#2f8fa8|#a7e6ef	rgba(140,230,240,0.35)	95|130		Methane haze over a slushy mantle.
+storm	Storm Giant	giant	17	1	5	storm	#3a2552|#7c58a8|#e2c9ff	rgba(200,160,255,0.35)	110|150		One hurricane covers half its face.
+ringed	Crowned Giant	giant	18	1	5	bands	#5a4a2a|#b49a5c|#f6e7b8	rgba(255,235,170,0.30)	100|140	1	Ice rings wider than the orbit of a moon.
+crimson	Crimson Dwarf Giant	giant	15	2	5	bands	#4a0f16|#a83242|#ffb0a0	rgba(255,120,120,0.30)	90|125		Too small to burn, too big to cool.
+hotjup	Scorched Giant	giant	19	2	4	lava	#200c06|#c8481c|#ffc070	rgba(255,140,60,0.45)	100|135		Orbits so close its clouds rain iron.
+pale	Pale Giant	giant	16	3	4	bands	#6f7480|#b9bcc6|#f7f7fb	rgba(240,240,255,0.25)	110|150	1	Colourless and cold, ringed in black dust.
+crystal	Crystal Lattice	exotic	34	2	3	crystal	#1a3550|#4aa6d8|#e8fbff	rgba(160,240,255,0.40)	40|66		One planet-wide crystal, humming in starlight.
+iron	Bare Iron Core	exotic	28	2	3	plates	#25282c|#5e6670|#c7d0da		30|48		A world stripped to its core by its own star.
+tidallock	Twilight Eye	exotic	26	2	3	eyeball	#e8f0ff|#3d7a52|#b0622e	rgba(200,230,255,0.35)	50|75		Scorched day side, frozen night side, one green ring between.
+carbon	Diamond Carbon World	exotic	32	3	3	craters	#0e0e12|#2c2c38|#a8a8d8	rgba(150,150,255,0.20)	45|70		Graphite plains over a diamond mantle.
+rogue	Rogue Wanderer	exotic	30	3	3	ice	#121821|#2a3a4c|#7a9ab8		50|80		Cast out of its own system, warmed only by its core.
+aurora	Aurora World	exotic	36	3	2	storm	#0b2030|#1f8f6a|#9dffcf	rgba(110,255,180,0.55)	60|90		Its magnetic field glows across the whole sky.
+living	Reef Planet	living	44	3	2	continents	#0d3442|#e0734a|#ffd2a0	rgba(255,190,150,0.40)	60|90		Coral the size of continents, still growing.
+shattered	Shattered World	exotic	38	3	2	shattered	#1a1210|#7a4a32|#ff9a5a		55|85		Broken in half; the halves still orbit together.
+mirror	Mirror Sea	exotic	42	4	2	ocean	#40465a|#a8b4d8|#ffffff	rgba(230,240,255,0.45)	55|85		A liquid-metal ocean reflecting its sun perfectly.
+hollow	Hollow Shell	exotic	48	4	2	crystal	#140a24|#6a3ab8|#f0c0ff	rgba(210,140,255,0.40)	50|80		Scans read empty inside. Something hollowed it.
+singing	Singing Moon	exotic	40	4	2	ice	#2a1f40|#8f7ad8|#fff0ff	rgba(220,200,255,0.35)	30|50		It broadcasts on 1420 MHz. Nobody built it.
+lantern	The Lantern	beacon	120	4	0	lantern	#3a2400|#ffb020|#fff6d0	rgba(255,210,120,0.70)	70|70		The light at the edge of the chart. The voyage ends here.

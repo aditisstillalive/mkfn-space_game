@@ -1,0 +1,13 @@
+id	name	stat	tiers	cost	days	text
+reactor	Cognition Reactor	reactorRatio	0.7|0.9|1.15	40|90|170	3|5|8	FUEL made per DATA burned
+tank	Mass Tanks	tank	130|165|210	30|70|140	2|4|6	Fuel capacity
+drive	Fold Drive	jumpRange	260|320|400	50|110|200	4|6|9	Jump range, chart units
+coils	Drive Coils	jumpEfficiency	0.85|0.72|0.6	35|80|150	3|4|6	Fuel cost per jump (x)
+thruster	Main Thruster	thrust	280|330|390	25|60|110	2|3|5	Main drive acceleration
+nozzle	Efficient Nozzles	burnRate	1.3|1.05|0.8	25|55|100	2|3|4	Fuel per second of thrust
+dish	Survey Dish	scanRange	300|380|470	30|65|120	2|3|5	Scanner reach
+array	Spectral Array	scanTime	1.9|1.5|1.1	30|70|130	2|3|5	Seconds per scan
+plating	Hull Plating	hull	130|165|210	30|70|130	3|5|7	Hull integrity
+shield	Flare Shield	radiation	0.65|0.4|0.2	35|75|140	3|4|6	Radiation taken (x)
+bay	Probe Bay	probes	6|8|11	25|55|100	2|3|4	Probes carried
+recycler	Life Recycler	missionDays	400|440|490	45|95|180	1|1|1	Days of life support

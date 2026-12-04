@@ -1,0 +1,21 @@
+id	name	data	effect	amount	region	weight	glyph	note
+wreck	Survey Wreck	12	chart	2	0	8	X	A dead survey drone. Its chart memory survives.
+cache	Fuel Cache	4	fuel	30	0	8	F	Sealed reaction mass, left for whoever came next.
+vent	Thermal Vent	9	data	0	0	9	V	Mineral chimneys, hot and full of chemistry.
+arch	Stone Arch Field	10	data	0	0	7	A	Wind-carved arches in perfect rows.
+ice-core	Ancient Ice Core	14	fuel	18	1	6	I	A hundred million years of trapped air.
+drone	Repair Drone Nest	6	hull	35	1	6	R	Dormant drones wake and patch your plating.
+beacon	Lost Nav Beacon	10	chart	4	1	5	B	Still transmitting jump fixes for a whole reach.
+probe-bay	Abandoned Probe Bay	6	probe	2	1	5	P	Two sealed probes, still in their cradles.
+bloom	Microbial Bloom	24	data	0	1	4	M	Life. Small, stubborn, and absolutely real.
+geode	Geode Cavern	18	data	0	2	5	G	A cave lined with crystals taller than the ship.
+blueprint	Drive Blueprint	8	blueprint	1	2	4	D	Schematics for a module, free to install.
+monolith	Black Monolith Row	30	chart	3	2	3	O	Seven slabs pointing at seven distant stars.
+meteorite	Iron Meteorite Field	12	fuel	22	2	5	T	Volatile-rich impactors, easy to crack.
+crater-lake	Crater Lake	16	hull	20	2	4	L	Still water in a crater, mirror-flat.
+fossil	Fossil Bed	34	data	0	3	3	S	Shells. Spirals. Something lived and died here.
+array	Silent Listening Array	28	chart	6	3	3	Y	Dishes all turned toward the Lantern.
+reactor	Cold Reactor Core	20	fuel	45	3	3	C	Inert but full. Your reactor can drink it.
+garden	Sealed Garden Dome	40	hull	50	3	2	H	Someone grew food here. The air still works.
+gate	Broken Ring Gate	46	blueprint	1	4	2	Q	A ring of metal 3 km wide. Its light is off.
+echo	Lantern Echo	55	chart	8	4	2	E	A copy of the Lantern's signal, coming from underground.
