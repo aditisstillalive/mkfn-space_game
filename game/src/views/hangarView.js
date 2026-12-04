@@ -6,6 +6,7 @@ import { MODULES } from '../data/modules.js';
 import { paintBackdrop } from '../art/backdrop.js';
 import { drawShip } from '../art/shipSprite.js';
 import { shipStats, installedTiers } from '../sim/shipStats.js';
+import { PROBE_COST } from '../sim/voyage.js';
 import { drawStatusRail, RAIL_HEIGHT } from '../ui/statusRail.js';
 import { drawContractsPanel } from '../ui/contractsPanel.js';
 import { drawLogPanel } from '../ui/logPanel.js';
@@ -30,6 +31,8 @@ export function drawHangar(ctx, state, view, time) {
   const sy = 290;
   const scale = 7;
   panel(ctx, 12, RAIL_HEIGHT + 8, 576, 468, `SURVEY SHIP TALLYHAND · ${installedTiers(state)}/36 MODULE TIERS`);
+  const canPrint = state.ship.probes < stats.probes && state.data >= PROBE_COST;
+  button(ctx, 'probe', `+1 PROBE · ${PROBE_COST} DATA [B]`, 404, RAIL_HEIGHT + 14, 176, 20, { enabled: canPrint, hot: canPrint && view.hover === 'probe', size: 11, color: COLORS.violet });
   ctx.strokeStyle = 'rgba(143,196,255,0.08)';
   for (let gx = 24; gx < 588; gx += 24) {
     ctx.beginPath();

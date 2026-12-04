@@ -59,6 +59,19 @@ export function installModule(state, moduleId) {
   return true;
 }
 
+export const PROBE_COST = 10;
+
+/** Print one probe in the hangar's fabricator: 10 DATA and half a day, up to the bay's capacity. */
+export function fabricateProbe(state) {
+  if (state.ship.probes >= shipStats(state).probes || state.data < PROBE_COST) return false;
+  state.data -= PROBE_COST;
+  state.day += 0.5;
+  state.ship.probes += 1;
+  addLog(state, 'ship', `Fabricated a probe (−${PROBE_COST} DATA)`);
+  state.events.push('install');
+  return true;
+}
+
 /** Sets state.ending when the voyage is over; returns it. */
 export function checkEnding(state, dt) {
   if (state.ending) return state.ending;

@@ -4,7 +4,7 @@ import { BODY_CLASSES } from '../data/bodyClasses.js';
 import { ANOMALIES } from '../data/anomalies.js';
 import { paintBackdrop } from '../art/backdrop.js';
 import { voyageScore } from '../sim/voyage.js';
-import { COLORS, button, panel, text } from '../ui/widgets.js';
+import { COLORS, button, panel, text, wrap } from '../ui/widgets.js';
 
 const ENDINGS = {
   lantern: { title: 'THE LANTERN, REACHED', color: COLORS.amberSoft, line: 'You charted the light at the edge of the map. The survey is complete.' },
@@ -34,6 +34,9 @@ export function drawEnd(ctx, state, view, time) {
     text(ctx, k, 370, 280 + i * 32, { size: 15, color: COLORS.dim });
     text(ctx, v, 910, 280 + i * 32, { size: 15, weight: 'bold', align: 'right', color: COLORS.ink });
   });
+  // The route, star by star: the voyage told as a line.
+  const route = state.route.map((id) => systems[id].name).join(' → ');
+  wrap(ctx, `ROUTE  ${route}`, 370, 280 + rows.length * 32 + 6, 540, 15, { size: 11, color: COLORS.amberSoft });
   text(ctx, `SCORE ${voyageScore(state)}`, VIEW.width / 2, 640, { size: 30, weight: 'bold', align: 'center', color: COLORS.amber });
   button(ctx, 'new', 'NEW VOYAGE  [ENTER]', VIEW.width / 2 - 130, 670, 260, 40, { hot: true, size: 14 });
 }

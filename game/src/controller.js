@@ -1,7 +1,7 @@
 // The game controller: which screen is up, what each key and click does there, and the fixed-step
 // update of the voyage while flying. main.js owns the loop; shots.js drives this same controller.
 import { STEP } from './config.js';
-import { createVoyage, checkEnding, installModule, saveVoyage, loadVoyage, clearVoyage } from './sim/voyage.js';
+import { createVoyage, checkEnding, installModule, fabricateProbe, saveVoyage, loadVoyage, clearVoyage } from './sim/voyage.js';
 import { stepFlight } from './sim/flight.js';
 import { stepScan, stepProbes, launchProbe } from './sim/scanner.js';
 import { burnData } from './sim/reactor.js';
@@ -69,6 +69,9 @@ export function createController(seed, audio) {
         view.snap = true;
       }
     } else if (id === 'jump') tryJump();
+    else if (id === 'probe') {
+      if (!fabricateProbe(state)) audio.play('deny');
+    }
     else if (id.startsWith('buy:')) {
       if (installModule(state, id.slice(4))) {
         saveVoyage(state);
@@ -105,6 +108,7 @@ export function createController(seed, audio) {
           if (!launchProbe(state)) audio.play('deny');
         }
       } else if (view.screen === 'chart' && (code === 'KeyJ' || code === 'Enter')) tryJump();
+      else if (view.screen === 'hangar' && code === 'KeyB') handleButton('probe');
     }
   }
 

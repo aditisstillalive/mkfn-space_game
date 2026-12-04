@@ -59,7 +59,7 @@ export function drawChart(ctx, state, view, time) {
     ctx.lineTo(x1, MAP.y + MAP.h);
     ctx.stroke();
     text(ctx, region.name.toUpperCase(), (x0 + x1) / 2, MAP.y + 18, { size: 12, align: 'center', weight: 'bold', color: region.tint });
-    text(ctx, `YIELD x${region.yield.toFixed(1)}`, (x0 + x1) / 2, MAP.y + 33, { size: 10, align: 'center', color: COLORS.dim });
+    text(ctx, `YIELD x${region.yield}`, (x0 + x1) / 2, MAP.y + 33, { size: 10, align: 'center', color: COLORS.dim });
   }
 
   // Range ring.
@@ -218,7 +218,7 @@ function drawTargetPanel(ctx, state, target, cost, x, y, w, h) {
       px += 26;
     }
   }
-  text(ctx, `YIELD x${region.yield.toFixed(1)} · HAZARD ${Math.round(region.hazard * 100)}%${target.belt ? ' · BELT' : ''}${target.star.radiation ? ' · RADIATION' : ''}`, x + 12, y + 140, { size: 11, color: COLORS.dim, maxWidth: w - 24 });
+  text(ctx, `YIELD x${region.yield} · HAZARD ${Math.round(region.hazard * 100)}%${target.belt ? ' · BELT' : ''}${target.star.radiation ? ' · RADIATION' : ''}`, x + 12, y + 140, { size: 11, color: COLORS.dim, maxWidth: w - 24 });
   if (cost) {
     text(ctx, 'FUEL', x + 12, y + 168, { size: 10, color: COLORS.dim });
     text(ctx, `−${Math.round(cost.fuel)}`, x + 12, y + 190, { size: 20, weight: 'bold', color: cost.affordable ? COLORS.amber : COLORS.red });

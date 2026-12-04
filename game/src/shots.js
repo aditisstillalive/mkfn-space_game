@@ -8,7 +8,7 @@ import { bodyPosition, currentSystem } from './sim/orbits.js';
 import { findProbeTarget, launchProbe } from './sim/scanner.js';
 import { burnData } from './sim/reactor.js';
 import { jumpCost, performJump } from './sim/jumpDrive.js';
-import { installModule } from './sim/voyage.js';
+import { installModule, fabricateProbe } from './sim/voyage.js';
 import { createParticles } from './art/particles.js';
 import { MODULE_BY_ID } from './data/modules.js';
 import { BODY_CLASS_BY_ID } from './data/bodyClasses.js';
@@ -62,6 +62,7 @@ function upkeep(controller) {
   // Keep enough FUEL for two jumps first, then spend the surplus DATA on the cheapest next tier.
   const stats = shipStats(state);
   while (state.ship.fuel < stats.tank * 0.6 && state.data >= 5) burnData(state);
+  while (state.data >= 40 && fabricateProbe(state));
   for (let pass = 0; pass < 3; pass += 1) {
     for (const id of INSTALL_ORDER) {
       const tier = state.modules[id] ?? 0;

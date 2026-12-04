@@ -98,6 +98,6 @@ function drawYieldChart(ctx, state, x, y, w, h) {
     ctx.fillRect(bx, y + h - 40 - barH, bw - 26, barH);
     text(ctx, `${totals[i]}`, bx + (bw - 26) / 2, y + h - 46 - barH, { size: 12, align: 'center', weight: 'bold', color: region.tint });
     text(ctx, region.name, bx, y + h - 24, { size: 10, color: COLORS.dim, maxWidth: bw - 8 });
-    text(ctx, `x${region.yield.toFixed(1)} yield`, bx, y + h - 10, { size: 10, color: COLORS.ink });
+    text(ctx, `x${region.yield} yield`, bx, y + h - 10, { size: 10, color: COLORS.ink });
   });
 }

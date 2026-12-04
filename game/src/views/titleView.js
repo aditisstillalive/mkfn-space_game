@@ -15,8 +15,8 @@ const HERO = { id: 'hero', classId: 'ringed', seed: 31337, rings: true };
 
 export function drawTitle(ctx, state, view, time, hasSave) {
   ctx.drawImage(paintBackdrop(2024, '#ff9a3c', VIEW.width, VIEW.height), 0, 0);
-  drawBody(ctx, HERO, 900, 430, 190, Math.PI * 1.15);
-  drawShip(ctx, 560 + Math.sin(time * 0.6) * 8, 520 + Math.cos(time * 0.5) * 5, -0.35, 4.2, { thrust: true, flicker: Math.abs(Math.sin(time * 30)), scanning: true, time });
+  drawBody(ctx, HERO, 1030, 400, 150, Math.PI * 1.15);
+  drawShip(ctx, 760 + Math.sin(time * 0.6) * 8, 640 + Math.cos(time * 0.5) * 5, -0.45, 3.6, { thrust: true, flicker: Math.abs(Math.sin(time * 30)), scanning: true, time });
 
   text(ctx, 'BURN WHAT', 70, 190, { size: 64, weight: 'bold', color: COLORS.amber });
   text(ctx, 'YOU LEARN', 70, 254, { size: 64, weight: 'bold', color: COLORS.amberSoft });
