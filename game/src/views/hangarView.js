@@ -88,7 +88,7 @@ export function drawHangar(ctx, state, view, time) {
   // Module list.
   const lx = 600;
   const ly = RAIL_HEIGHT + 8;
-  panel(ctx, lx, ly, 672, 468, `MODULES · 12 SYSTEMS x 3 TIERS · PAID IN DATA (YOU HAVE ${Math.floor(state.data)})`);
+  panel(ctx, lx, ly, 672, 468, `${MODULES.length} MODULES x 3 TIERS · PAID IN DATA (YOU HAVE ${Math.floor(state.data)})`);
   MODULES.forEach((mod, i) => {
     const tier = state.modules[mod.id] ?? 0;
     const y = ly + 34 + i * 35.5;
