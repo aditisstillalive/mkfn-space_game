@@ -204,7 +204,7 @@ const MOMENTS = {
   chart: { jumps: 5, then: 'arrive' },
   flight: { jumps: 6, then: 'cover' },
   codex: { jumps: 8, then: 'survey' },
-  end: { jumps: 30, then: 'cover' },
+  end: { jumps: 80, then: 'arrive' },
 };
 
 /** Prepare `controller` for the named scene. */
