@@ -35,13 +35,13 @@ export const NOVELTY = [3, 1, 0.6, 0.4, 0.25];
 
 export const JUMP = {
   fuelPerUnit: 0.13, // FUEL per chart unit
-  daysPerUnit: 0.095,
+  daysPerUnit: 0.065,
   baseRange: 210, // chart units
 };
 
 export const MISSION = {
   days: 365,
-  secondsPerDay: 9, // in-system flight time also eats life support
+  secondsPerDay: 11, // in-system flight time also eats life support
 };
 
 export const SYSTEM_RADIUS = 2900; // past this the ship can jump
