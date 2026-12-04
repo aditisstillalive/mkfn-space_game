@@ -3,7 +3,7 @@
 // or adrift with an empty tank and nothing left to burn).
 import { generateGalaxy } from './galaxy.js';
 import { createContracts } from './contracts.js';
-import { shipStats } from './shipStats.js';
+import { shipStats, raiseModuleTier } from './shipStats.js';
 import { addLog } from './logbook.js';
 import { isStranded } from './reactor.js';
 import { MODULE_BY_ID } from '../data/modules.js';
@@ -46,14 +46,9 @@ export function installModule(state, moduleId) {
   if (!mod || tier >= 3) return false;
   const cost = mod.cost[tier];
   if (state.data < cost) return false;
-  const before = shipStats(state);
   state.data -= cost;
   state.day += mod.days[tier];
-  state.modules[moduleId] = tier + 1;
-  const after = shipStats(state);
-  // Bigger tanks, hulls and bays arrive full.
-  if (after.hull > before.hull) state.ship.hull += after.hull - before.hull;
-  if (after.probes > before.probes) state.ship.probes += after.probes - before.probes;
+  raiseModuleTier(state, moduleId);
   addLog(state, 'ship', `Installed ${mod.name} Mk${tier + 1} (−${cost} DATA, ${mod.days[tier]} d)`);
   state.events.push('install');
   return true;

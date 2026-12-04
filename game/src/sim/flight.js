@@ -77,8 +77,9 @@ function collide(state, system, stats, dt) {
     const d = Math.hypot(dx, dy);
     const min = body.radius + SHIP.radius;
     if (d < min) {
-      const nx = dx / d;
-      const ny = dy / d;
+      // Dead centre has no outward normal: push out along +x rather than divide by zero.
+      const nx = d > 1e-6 ? dx / d : 1;
+      const ny = d > 1e-6 ? dy / d : 0;
       const vn = ship.vx * nx + ship.vy * ny;
       if (vn < 0) {
         ship.vx -= 1.6 * vn * nx;

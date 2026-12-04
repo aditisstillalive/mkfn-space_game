@@ -12,7 +12,7 @@ export const COLORS = {
   red: '#ff6a5c',
   blue: '#8fc4ff',
   violet: '#d8a6ff',
-  panel: 'rgba(8,14,26,0.92)',
+  panel: 'rgba(8,14,26,0.96)',
   panelEdge: 'rgba(255,176,32,0.55)',
 };
 

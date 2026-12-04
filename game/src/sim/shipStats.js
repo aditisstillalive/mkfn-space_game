@@ -27,6 +27,21 @@ export function shipStats(state) {
   return stats;
 }
 
+/**
+ * Fit the next tier of a module, however it was paid for (hangar DATA or a recovered blueprint).
+ * A bigger hull or probe bay arrives with its new capacity filled. Returns the new tier, or 0.
+ */
+export function raiseModuleTier(state, moduleId) {
+  const tier = state.modules[moduleId] ?? 0;
+  if (tier >= 3) return 0;
+  const before = shipStats(state);
+  state.modules[moduleId] = tier + 1;
+  const after = shipStats(state);
+  if (after.hull > before.hull) state.ship.hull += after.hull - before.hull;
+  if (after.probes > before.probes) state.ship.probes += after.probes - before.probes;
+  return tier + 1;
+}
+
 export function installedTiers(state) {
   return MODULES.reduce((n, m) => n + (state.modules[m.id] ?? 0), 0);
 }

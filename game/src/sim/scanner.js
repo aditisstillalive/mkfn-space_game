@@ -7,7 +7,7 @@ import { ANOMALY_BY_ID } from '../data/anomalies.js';
 import { MODULES } from '../data/modules.js';
 import { REGIONS } from '../data/regions.js';
 import { createRandom } from './random.js';
-import { shipStats } from './shipStats.js';
+import { shipStats, raiseModuleTier } from './shipStats.js';
 import { addLog } from './logbook.js';
 import { noteContractEvent } from './contracts.js';
 import { bodyPosition, currentSystem } from './orbits.js';
@@ -136,7 +136,7 @@ export function stepProbes(state, dt) {
     const p = bodyPosition(body);
     const dx = p.x - probe.x;
     const dy = p.y - probe.y;
-    const d = Math.hypot(dx, dy);
+    const d = Math.max(1e-6, Math.hypot(dx, dy)); // a probe exactly on the centre must not go NaN
     // Homing: steer toward the body, faster as the flight goes on.
     const want = 260 + probe.t * 220;
     probe.vx += ((dx / d) * want - probe.vx) * Math.min(1, dt * 3);
@@ -198,10 +198,7 @@ export function resolveSite(state, body, index) {
     addLog(state, 'chart', `Chart fragment: ${effect.toLowerCase()}`);
   } else if (anomaly.effect === 'blueprint') {
     const mod = MODULES.filter((m) => (state.modules[m.id] ?? 0) < 3).sort((a, b) => a.cost[state.modules[a.id] ?? 0] - b.cost[state.modules[b.id] ?? 0])[0];
-    if (mod) {
-      state.modules[mod.id] = (state.modules[mod.id] ?? 0) + 1;
-      effect = `FREE ${mod.name.toUpperCase()} MK${state.modules[mod.id]}`;
-    }
+    if (mod) effect = `FREE ${mod.name.toUpperCase()} MK${raiseModuleTier(state, mod.id)}`;
   }
   const at = bodyPosition(body);
   addPopup(state, at.x, at.y, `${anomaly.name.toUpperCase()} +${data}${effect ? ` · ${effect}` : ''}`, '#d8a6ff', body.radius * 0.5);

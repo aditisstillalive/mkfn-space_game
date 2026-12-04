@@ -48,6 +48,7 @@ export function createController(seed, audio) {
   function tryJump() {
     const target = view.chartTarget != null ? state.galaxy.systems[view.chartTarget] : null;
     if (target && performJump(state, target)) {
+      checkEnding(state, 0);
       view.screen = 'flight';
       view.snap = true;
       view.particles = createParticles();
@@ -71,12 +72,14 @@ export function createController(seed, audio) {
     } else if (id === 'jump') tryJump();
     else if (id === 'probe') {
       if (!fabricateProbe(state)) audio.play('deny');
-    }
-    else if (id.startsWith('buy:')) {
+      checkEnding(state, 0);
+    } else if (id.startsWith('buy:')) {
       if (installModule(state, id.slice(4))) {
         saveVoyage(state);
         hasSave = true;
       } else audio.play('deny');
+      // Hangar days come out of life support too: the last install can be the one that ends it.
+      checkEnding(state, 0);
     }
     return true;
   }
