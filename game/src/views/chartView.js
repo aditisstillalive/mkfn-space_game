@@ -126,7 +126,8 @@ export function drawChart(ctx, state, view, time) {
     text(ctx, `−${Math.round(cost.fuel)} FUEL · ${Math.round(cost.days)} DAYS`, mx, my + 1, { size: 11, align: 'center', weight: 'bold', color: cost.ok ? COLORS.teal : COLORS.red });
   }
 
-  // Systems.
+  // Systems. Price tags are remembered so the TALLYHAND label can keep clear of them.
+  const tags = [];
   for (const s of systems) {
     if (s.hidden) continue;
     const p = chartToScreen(s);
@@ -153,6 +154,7 @@ export function drawChart(ctx, state, view, time) {
     if (inRange && !s.visited && s.id !== here.id && s !== target) {
       // Every reachable star carries its price: fuel and days are what make a route a choice.
       const c = jumpCost(state, s);
+      tags.push({ x: p.x - 24, y: p.y + r + 4, w: 48, h: 11 });
       text(ctx, `${Math.round(c.fuel)}F ${Math.round(c.days)}d`, p.x, p.y + r + 13, { size: 9, align: 'center', weight: 'bold', color: c.affordable ? COLORS.amberSoft : COLORS.red });
     }
     const flip = p.x > MAP.x + MAP.w - 110;
@@ -172,7 +174,10 @@ export function drawChart(ctx, state, view, time) {
   ctx.closePath();
   ctx.fill();
   ctx.restore();
-  text(ctx, 'TALLYHAND', hp.x, below ? hp.y + 32 : hp.y - 22, { size: 10, align: 'center', weight: 'bold', color: COLORS.amber });
+  const ly = below ? hp.y + 32 : hp.y - 22;
+  const clear = (x) => !tags.some((t) => x - 28 < t.x + t.w && x + 28 > t.x && ly - 9 < t.y + t.h && ly + 2 > t.y);
+  const lx = [hp.x, hp.x + 34, hp.x - 34, hp.x + 60, hp.x - 60].find(clear) ?? hp.x;
+  text(ctx, 'TALLYHAND', lx, ly, { size: 10, align: 'center', weight: 'bold', color: COLORS.amber });
   drawLegend(ctx, MAP.x + 10, MAP.y + MAP.h - 12);
   ctx.restore();
 

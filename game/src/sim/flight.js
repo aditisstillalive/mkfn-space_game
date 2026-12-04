@@ -66,8 +66,9 @@ function collide(state, system, stats, dt) {
   const starDist = Math.hypot(ship.x, ship.y);
   if (starDist < system.star.radius + SHIP.radius) {
     damage(state, 30 * dt, `Hull scorched by ${system.name}'s photosphere`);
-    ship.vx += (ship.x / starDist) * 400 * dt;
-    ship.vy += (ship.y / starDist) * 400 * dt;
+    // Dead centre has no outward direction: push along +x.
+    ship.vx += (starDist > 1e-6 ? ship.x / starDist : 1) * 400 * dt;
+    ship.vy += (starDist > 1e-6 ? ship.y / starDist : 0) * 400 * dt;
   }
   for (const body of system.bodies) {
     const p = bodyPosition(body);

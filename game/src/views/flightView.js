@@ -251,11 +251,13 @@ function drawScanBeam(ctx, state, s, toScreen, zoom, time) {
   const rx = b.x + k + 22;
   const ry = b.y - 26;
   const label = state.scan.active ? `SCANNING ${Math.round(progress * 100)}%` : 'HOLD SPACE TO SCAN';
-  // A dark plate keeps the readout legible over rings and cloud bands.
-  ctx.fillStyle = 'rgba(6,10,20,0.72)';
-  ctx.fillRect(rx - 6, ry - 16, 172, 66);
-  text(ctx, label, rx, ry, { size: 13, weight: 'bold', color: COLORS.teal });
   const lines = [`MASS ${(body.radius / 10).toFixed(1)} E`, `ALBEDO ${((body.seed % 90) / 100 + 0.1).toFixed(2)}`, `CLASS ${cls.name.toUpperCase()}`];
+  // A dark plate, as wide as the longest line, keeps the readout legible over rings and clouds.
+  ctx.font = `11px ${FONT}`;
+  const plate = Math.max(160, ...lines.map((l) => ctx.measureText(l).width)) + 12;
+  ctx.fillStyle = 'rgba(6,10,20,0.72)';
+  ctx.fillRect(rx - 6, ry - 16, plate, 66);
+  text(ctx, label, rx, ry, { size: 13, weight: 'bold', color: COLORS.teal });
   // Each line decodes in turn: settled characters in colour, the rest a dim cipher still resolving.
   for (let i = 0; i < lines.length; i += 1) {
     const shown = Math.max(0, Math.min(lines[i].length, Math.floor((progress * 3 - i) * lines[i].length)));
