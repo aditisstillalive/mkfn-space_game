@@ -1,5 +1,4 @@
-// Drawing kit for the ship's interface: amber-on-navy survey console panels, gauges, labels and
-// clickable buttons. Buttons register hit boxes each frame; input.js clicks are matched to them.
+// Console drawing kit: panels, text, bars, circles, key caps and clickable buttons with hit boxes.
 
 export const FONT = '"DejaVu Sans Mono", "Menlo", "Consolas", monospace';
 export const COLORS = {
@@ -132,6 +131,20 @@ export function button(ctx, id, label, x, y, w, h, opts = {}) {
   ctx.lineWidth = 1;
   ctx.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
   text(ctx, label, x + w / 2, y + h / 2 + 1, { size, align: 'center', baseline: 'middle', weight: 'bold', color: !enabled ? COLORS.faint : hot ? '#10141c' : color });
+}
+
+/** A full circle at (x, y), filled and/or stroked with the given styles (null skips one). */
+export function circle(ctx, x, y, r, fill, stroke = null) {
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, Math.PI * 2);
+  if (fill) {
+    ctx.fillStyle = fill;
+    ctx.fill();
+  }
+  if (stroke) {
+    ctx.strokeStyle = stroke;
+    ctx.stroke();
+  }
 }
 
 /** A small framed key cap, for control hints. */

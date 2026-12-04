@@ -1,5 +1,4 @@
-// Every tunable number of the voyage in one place: the logical screen, ship handling, the
-// Cognition Reactor's exchange rate, jump costs and the mission clock.
+// Every tunable number: screen, ship handling, reactor rate, jump costs and the mission clock.
 
 /** The game draws on a fixed 1280x800 logical screen, scaled to fit the window. */
 export const VIEW = { width: 1280, height: 800 };

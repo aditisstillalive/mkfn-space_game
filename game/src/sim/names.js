@@ -1,5 +1,4 @@
-// Original star and planet names, grown from syllables: every system gets a name nobody else
-// uses, and its bodies take the star's name plus a numeral.
+// Original star and planet names grown from syllables.
 
 const STARTS = ['Ae', 'Bra', 'Ca', 'Dor', 'Ele', 'Fen', 'Gal', 'Hes', 'Ira', 'Jun', 'Kel', 'Lio', 'Mor', 'Ny', 'Osk', 'Pell', 'Qua', 'Rhe', 'Sol', 'Tav', 'Ul', 'Ves', 'Wyn', 'Xan', 'Yor', 'Zel', 'Tho', 'Mir', 'Ast', 'Cor'];
 const MIDDLES = ['', '', 'ra', 'li', 'mo', 'ne', 'ta', 'vi', 'sa', 'do', 'ri', 'en', 'ka'];

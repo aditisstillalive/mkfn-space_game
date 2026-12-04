@@ -1,9 +1,5 @@
-// Screenshot scenes behind ?shot=cover|chart|hangar|codex|title|end. Each plays a real voyage
-// forward under the game's own rules with a survey autopilot: it flies to every world in a system
-// (paying the flight's seconds of life support and its FUEL, never teleporting), holds the scanner
-// until the arc completes, probes the sites, burns DATA into FUEL when the tank runs low, installs
-// all 12 modules as it can afford them, and jumps toward the deepest system its drive can reach,
-// the Lantern included. The same seed always stages the same frame.
+// Screenshot scenes (?shot=...): a survey autopilot plays the voyage under the game's own
+// rules, flying (never teleporting), scanning, probing, burning DATA, installing and jumping.
 import { shipStats } from './sim/shipStats.js';
 import { advanceOrbits, bodyPosition, currentSystem } from './sim/orbits.js';
 import { MISSION } from './config.js';
@@ -21,10 +17,7 @@ const INSTALL_ORDER = ['reactor', 'drive', 'dish', 'array', 'tank', 'coils', 're
 /** How a careful pilot crosses a system: up to cruise speed, coast, brake, plus time to line up. */
 const PILOT = { cruise: 240, lineUpSeconds: 3 };
 
-/**
- * Fly the ship to (x, y) the way a pilot would, without stepping every frame: charges the
- * flight's seconds to life support (the worlds move on meanwhile) and the burn and brake to FUEL.
- */
+/** Fly to (x, y) without stepping frames: the trip's seconds go to life support, its burns to FUEL. */
 function flyTo(controller, x, y) {
   const state = controller.state;
   const stats = shipStats(state);
@@ -78,9 +71,8 @@ function showiness(body) {
 
 function surveySystem(controller, skip = null) {
   const state = controller.state;
-  // Known kinds first, new kinds last: the freshest card on screen is a first of its kind.
+  // Known kinds first, new kinds and the Lantern (which ends the voyage) last.
   const tried = new Set();
-  // The Lantern itself is charted last: scanning it ends the voyage.
   const left = () => currentSystem(state).bodies.filter((b) => !b.scanned && !tried.has(b) && b !== skip);
   for (let next = left(); next.length > 0 && !state.ending; next = left()) {
     const rank = (b) => (b.classId === 'lantern' ? 3 : state.codex[b.classId] ? 0 : next.filter((o) => o.classId === b.classId).length > 1 ? 1 : 2);
@@ -121,7 +113,7 @@ function chooseJump(state, showy = false) {
     if (s.lantern) return s;
     let score = -Math.hypot(lantern.x - s.x, lantern.y - s.y) - cost.distance * 0.4 + (s.charted ? 60 : 0) + s.bodies.length * 25;
     if (showy) score += Math.max(...s.bodies.map(showiness)) * 3;
-    // A sensible pilot looks one jump ahead: a pocket with no way on toward the Lantern is a trap.
+    // Look one jump ahead: a pocket with no way on toward the Lantern is a trap.
     const toGo = Math.hypot(lantern.x - s.x, lantern.y - s.y);
     const onward = state.galaxy.systems.some((o) => !o.hidden && !o.visited && Math.hypot(o.x - s.x, o.y - s.y) <= range && Math.hypot(lantern.x - o.x, lantern.y - o.y) < toGo);
     if (!onward) score -= 500;
@@ -198,14 +190,22 @@ function stageCover(controller) {
     trail: [],
   });
   view.particles = createParticles();
-  // Drift in under scan, then light the main drive until the decode is about 70% through:
-  // two readings settled, the class line still resolving.
+  // Drift in under scan, then burn until the decode is ~70% through.
   for (let i = 0; i < 300 && !target.scanned && state.scan.progress < 0.45; i += 1) controller.stepVoyage({ ...IDLE, scan: true });
   for (let i = 0; i < 30 && !target.scanned && state.scan.progress < 0.7; i += 1) controller.stepVoyage({ ...IDLE, thrust: true, scan: true });
   if (state.card) state.card.age = 1.2;
   view.zoom = 0.74;
   view.snap = true;
 }
+
+/** Each scene is a later moment of one voyage: hangar, chart just after a jump, cover, codex. */
+const MOMENTS = {
+  hangar: { jumps: 3, then: 'survey' },
+  chart: { jumps: 5, then: 'arrive' },
+  flight: { jumps: 6, then: 'cover' },
+  codex: { jumps: 8, then: 'survey' },
+  end: { jumps: 30, then: 'cover' },
+};
 
 /** Prepare `controller` for the named scene. */
 export function stageShot(name, controller) {
@@ -215,13 +215,15 @@ export function stageShot(name, controller) {
     view.time = 2;
     return;
   }
-  playVoyage(controller, name === 'end' ? 30 : 6);
+  const moment = MOMENTS[name] ?? MOMENTS.flight;
+  playVoyage(controller, moment.jumps);
   const state = controller.state;
-  // Leave the last system half-surveyed and the card from its best find on screen.
-  // Every scene shares the cover's moment, so the four shots show one voyage at one time.
-  stageCover(controller);
+  if (moment.then === 'cover') stageCover(controller);
+  // A survey leaves the Lantern itself unscanned: scanning it would end the voyage.
+  else if (moment.then === 'survey') surveySystem(controller, currentSystem(state).bodies.find((b) => b.classId === 'lantern'));
   view.time = 3.1;
   if (name === 'chart') {
+    // Fresh out of the fold: the new system still uncharted, the next jump already plotted.
     view.screen = 'chart';
     const next = chooseJump(state);
     view.chartTarget = next ? next.id : state.systemId;

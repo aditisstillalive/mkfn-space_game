@@ -1,5 +1,4 @@
-// Deep-space backdrops: a nebula painted from noise at low resolution and smoothed up, plus three
-// layers of stars. Each system gets its own, tinted by its region, so every place looks like itself.
+// Deep-space backdrops: a noise nebula tinted by region plus three star layers, one per system.
 import { createNoise, createRandom } from '../sim/random.js';
 
 const cache = new Map();

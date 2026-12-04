@@ -1,17 +1,17 @@
-// The captain's log panel: the newest entries first, each with its day stamp and a coloured icon
-// for its kind, word-wrapped to the panel.
+// The log panel: newest entries first, day stamps and kind icons; `kinds` filters it.
 import { LOG_KINDS } from '../sim/logbook.js';
 import { COLORS, FONT, panel, text } from './widgets.js';
 
-export function drawLogPanel(ctx, state, x, y, w, h, title = 'CAPTAIN\'S LOG') {
-  panel(ctx, x, y, w, h, `${title} · ${state.log.length} ENTRIES`);
+export function drawLogPanel(ctx, state, x, y, w, h, title = 'CAPTAIN\'S LOG', kinds = null) {
+  const log = kinds ? state.log.filter((entry) => kinds.includes(entry.kind)) : state.log;
+  panel(ctx, x, y, w, h, `${title} · ${log.length} ENTRIES`);
   const lineHeight = 15;
   let cy = y + 38;
   ctx.font = `12px ${FONT}`;
-  for (let i = state.log.length - 1; i >= 0 && cy < y + h - 8; i -= 1) {
-    const entry = state.log[i];
+  for (let i = log.length - 1; i >= 0 && cy < y + h - 8; i -= 1) {
+    const entry = log[i];
     const kind = LOG_KINDS[entry.kind] ?? LOG_KINDS.ship;
-    const age = state.log.length - 1 - i;
+    const age = log.length - 1 - i;
     const alpha = Math.max(0.45, 1 - age * 0.06);
     ctx.globalAlpha = alpha;
     text(ctx, `D${String(entry.day).padStart(3, '0')}`, x + 10, cy, { size: 11, color: COLORS.dim });

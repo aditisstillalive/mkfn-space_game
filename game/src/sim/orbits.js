@@ -1,5 +1,4 @@
-// Where things are inside the current system: each body circles its star on a fixed orbit, and
-// the asteroid belt is a ring of rocks drawn from the system's seed.
+// Positions inside the current system: bodies on circular orbits, and the asteroid belt.
 
 export function currentSystem(state) {
   return state.galaxy.systems[state.systemId];

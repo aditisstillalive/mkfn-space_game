@@ -1,10 +1,9 @@
-// The discovery card: when a scan completes or a probe lands, the find slides in with its portrait,
-// its readings, and what it paid. A first-of-kind find gets the gold frame and the triple payout.
+// The discovery card: a find's portrait, readings and payout; gold frame for a first of its kind.
 import { BODY_CLASS_BY_ID } from '../data/bodyClasses.js';
 import { ANOMALY_BY_ID } from '../data/anomalies.js';
 import { paintBody } from '../art/planetPainter.js';
 import { drawSiteGlyph } from '../art/siteGlyph.js';
-import { COLORS, panel, text, wrap } from './widgets.js';
+import { COLORS, circle, panel, text, wrap } from './widgets.js';
 
 export const CARD_SECONDS = 7;
 
@@ -30,21 +29,15 @@ export function drawDiscoveryCard(ctx, state, x, y) {
       const g = ctx.createRadialGradient(px, py, 40, px, py, 56);
       g.addColorStop(0, cls.atmo);
       g.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.fillStyle = g;
-      ctx.beginPath();
-      ctx.arc(px, py, 56, 0, Math.PI * 2);
-      ctx.fill();
+      circle(ctx, px, py, 56, g);
     }
     if (body) ctx.drawImage(paintBody(body.classId, body.seed, 44), px - 44, py - 44, 88, 88);
   } else {
     drawSiteGlyph(ctx, ANOMALY_BY_ID[card.anomalyId], px, py, 40, state.time ?? 0);
   }
   if (gold) {
-    ctx.strokeStyle = COLORS.amberSoft;
     ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.arc(px, py, 50 + Math.sin(card.age * 6) * 2, 0, Math.PI * 2);
-    ctx.stroke();
+    circle(ctx, px, py, 50 + Math.sin(card.age * 6) * 2, null, COLORS.amberSoft);
   }
   const tx = x + 126;
   text(ctx, card.title.toUpperCase(), tx, y + 44, { size: 16, weight: 'bold', color: gold ? COLORS.amberSoft : COLORS.ink, maxWidth: w - 136 });

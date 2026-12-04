@@ -1,5 +1,4 @@
-// The Tallyhand's numbers right now: base values from config.js, replaced by each installed
-// module tier. Everything that asks "how far can I jump" or "how fast do I scan" asks here.
+// The Tallyhand's current numbers: config.js base values replaced by installed module tiers.
 import { SHIP, SCAN, REACTOR, JUMP, MISSION } from '../config.js';
 import { MODULES } from '../data/modules.js';
 
@@ -27,10 +26,7 @@ export function shipStats(state) {
   return stats;
 }
 
-/**
- * Fit the next tier of a module, however it was paid for (hangar DATA or a recovered blueprint).
- * A bigger hull or probe bay arrives with its new capacity filled. Returns the new tier, or 0.
- */
+/** Fit a module's next tier (bought or from a blueprint), new hull/probe capacity filled; 0 if maxed. */
 export function raiseModuleTier(state, moduleId) {
   const tier = state.modules[moduleId] ?? 0;
   if (tier >= 3) return 0;

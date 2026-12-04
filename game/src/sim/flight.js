@@ -1,6 +1,5 @@
-// In-system flight: Newtonian thrust and drift around a star. The main drive burns FUEL, the ship
-// keeps its momentum, the star pulls, worlds and belt rocks dent the hull, and hot stars cook it.
-// Life support ticks while you fly, so a long drift is never free.
+// In-system flight: Newtonian thrust and drift, star gravity, collisions, belts and radiation.
+// Life support ticks while you fly.
 import { GRAVITY, MISSION, SHIP, SYSTEM_RADIUS } from '../config.js';
 import { REGIONS } from '../data/regions.js';
 import { shipStats } from './shipStats.js';

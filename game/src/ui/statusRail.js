@@ -1,5 +1,4 @@
-// The status rail across the top of every screen: FUEL, DATA (and what it would burn into),
-// HULL, PROBES, DAY of the mission clock, CODEX progress, and the four screen tabs.
+// The status rail on every screen: FUEL, DATA, HULL, PROBES, DAY, CODEX and the screen tabs.
 import { BODY_CLASSES } from '../data/bodyClasses.js';
 import { ANOMALIES } from '../data/anomalies.js';
 import { REGIONS } from '../data/regions.js';

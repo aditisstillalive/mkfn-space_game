@@ -1,4 +1,4 @@
-// The voyage's end: why it ended, the route on a small chart, and the survey's totals and score.
+// The voyage's end: why it ended, the route on a small chart, totals and score.
 import { VIEW } from '../config.js';
 import { BODY_CLASSES } from '../data/bodyClasses.js';
 import { ANOMALIES } from '../data/anomalies.js';

@@ -1,6 +1,4 @@
-// The star chart: all 64 systems across five regions, the voyage route so far, the drive's jump
-// range, and a plotted jump with its FUEL and DAY cost. Click a system to plot it, J or the button
-// to jump. Hidden systems appear here when a probe recovers a chart fragment.
+// The star chart: 64 systems in five regions, the route flown, drive range, and a priced jump plot.
 import { VIEW } from '../config.js';
 import { REGIONS } from '../data/regions.js';
 import { BODY_CLASSES, BODY_CLASS_BY_ID } from '../data/bodyClasses.js';
@@ -11,7 +9,7 @@ import { chartDistance, jumpCost } from '../sim/jumpDrive.js';
 import { currentSystem } from '../sim/orbits.js';
 import { drawStatusRail, RAIL_HEIGHT } from '../ui/statusRail.js';
 import { drawLogPanel } from '../ui/logPanel.js';
-import { COLORS, button, panel, text } from '../ui/widgets.js';
+import { COLORS, FONT, button, circle, panel, text } from '../ui/widgets.js';
 
 const MAP = { x: 12, y: RAIL_HEIGHT + 8, w: 936, h: 560 };
 const SCALE = Math.min(MAP.w / CHART.width, MAP.h / CHART.height);
@@ -70,11 +68,8 @@ export function drawChart(ctx, state, view, time) {
   // Range ring.
   const hp = chartToScreen(here);
   ctx.setLineDash([5, 6]);
-  ctx.strokeStyle = 'rgba(255,176,32,0.6)';
   ctx.lineWidth = 1.2;
-  ctx.beginPath();
-  ctx.arc(hp.x, hp.y, stats.jumpRange * SCALE, 0, Math.PI * 2);
-  ctx.stroke();
+  circle(ctx, hp.x, hp.y, stats.jumpRange * SCALE, null, 'rgba(255,176,32,0.6)');
   ctx.setLineDash([]);
   ctx.fillStyle = 'rgba(255,176,32,0.05)';
   ctx.fill();
@@ -140,33 +135,18 @@ export function drawChart(ctx, state, view, time) {
     const glow = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r * (s.lantern ? 6 : 3));
     glow.addColorStop(0, `${s.star.glow}aa`);
     glow.addColorStop(1, `${s.star.glow}00`);
-    ctx.fillStyle = glow;
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, r * (s.lantern ? 6 + Math.sin(time * 2) : 3), 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = s.visited || s.charted ? s.star.color : 'rgba(150,165,190,0.75)';
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
-    ctx.fill();
+    circle(ctx, p.x, p.y, r * (s.lantern ? 6 + Math.sin(time * 2) : 3), glow);
+    circle(ctx, p.x, p.y, r, s.visited || s.charted ? s.star.color : 'rgba(150,165,190,0.75)');
     if (s.visited) {
-      ctx.strokeStyle = COLORS.amber;
       ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, r + 3.5, 0, Math.PI * 2);
-      ctx.stroke();
+      circle(ctx, p.x, p.y, r + 3.5, null, COLORS.amber);
     } else if (inRange) {
-      ctx.strokeStyle = 'rgba(125,255,207,0.7)';
       ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, r + 3.5, 0, Math.PI * 2);
-      ctx.stroke();
+      circle(ctx, p.x, p.y, r + 3.5, null, 'rgba(125,255,207,0.7)');
     }
     if (s.charted && !s.visited) {
       // A chart fragment's reveal: cyan pulse ring for the newly visible.
-      ctx.strokeStyle = `rgba(157,240,255,${0.4 + 0.4 * Math.sin(time * 4)})`;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, r + 7, 0, Math.PI * 2);
-      ctx.stroke();
+      circle(ctx, p.x, p.y, r + 7, null, `rgba(157,240,255,${0.4 + 0.4 * Math.sin(time * 4)})`);
     }
     const known = s.visited || s.charted;
     const label = s.visited ? `${s.name} ${s.bodies.filter((b) => b.scanned).length}/${s.bodies.length}` : known ? `${s.name} ·${s.bodies.length}` : s.lantern ? 'THE LANTERN' : '?';
@@ -193,6 +173,7 @@ export function drawChart(ctx, state, view, time) {
   ctx.fill();
   ctx.restore();
   text(ctx, 'TALLYHAND', hp.x, below ? hp.y + 32 : hp.y - 22, { size: 10, align: 'center', weight: 'bold', color: COLORS.amber });
+  drawLegend(ctx, MAP.x + 10, MAP.y + MAP.h - 12);
   ctx.restore();
 
   drawVoyageStrip(ctx, state, 12, MAP.y + MAP.h + 8, 936, VIEW.height - (MAP.y + MAP.h + 8) - 10);
@@ -201,11 +182,42 @@ export function drawChart(ctx, state, view, time) {
   drawStatusRail(ctx, state, 'chart', VIEW.width, time);
 }
 
+/** What each ring and line on the chart means, each swatch drawn in its own colour. */
+const LEGEND = [
+  { label: 'route flown', color: COLORS.amber, mark: 'line' },
+  { label: 'visited', color: COLORS.amber, mark: 'ring' },
+  { label: 'green: in drive range', color: 'rgba(125,255,207,0.9)', mark: 'ring' },
+  { label: 'cyan pulse: revealed by a chart fragment', color: '#9df0ff', mark: 'ring' },
+  { label: 'dashed: jump range', color: 'rgba(255,176,32,0.8)', mark: 'dash' },
+];
+
+function drawLegend(ctx, x, y) {
+  ctx.fillStyle = 'rgba(6,10,20,0.85)';
+  ctx.fillRect(x - 6, y - 13, 760, 20);
+  let lx = x;
+  for (const item of LEGEND) {
+    ctx.strokeStyle = item.color;
+    ctx.lineWidth = item.mark === 'line' ? 2.5 : 1.5;
+    ctx.setLineDash(item.mark === 'dash' ? [4, 3] : []);
+    ctx.beginPath();
+    if (item.mark === 'ring') ctx.arc(lx + 6, y - 3, 5, 0, Math.PI * 2);
+    else {
+      ctx.moveTo(lx, y - 3);
+      ctx.lineTo(lx + 14, y - 3);
+    }
+    ctx.stroke();
+    ctx.setLineDash([]);
+    text(ctx, item.label, lx + 19, y + 1, { size: 10, color: COLORS.dim });
+    ctx.font = `10px ${FONT}`;
+    lx += 34 + ctx.measureText(item.label).width;
+  }
+}
+
 function drawTargetPanel(ctx, state, target, cost, x, y, w, h) {
   panel(ctx, x, y, w, h, 'JUMP PLOT');
   if (!target || target.hidden) {
     text(ctx, 'Click a star to plot a jump.', x + 12, y + 44, { size: 12, color: COLORS.dim });
-    text(ctx, 'Cyan ring: within drive range.', x + 12, y + 64, { size: 12, color: COLORS.dim });
+    text(ctx, 'Green ring: within drive range.', x + 12, y + 64, { size: 12, color: COLORS.dim });
     text(ctx, 'Deeper regions pay more DATA.', x + 12, y + 84, { size: 12, color: COLORS.dim });
     return;
   }
@@ -218,10 +230,7 @@ function drawTargetPanel(ctx, state, target, cost, x, y, w, h) {
     let px = x + 12;
     for (const body of target.bodies) {
       const cls = BODY_CLASS_BY_ID[body.classId];
-      ctx.fillStyle = body.scanned ? cls.colors[1] : '#58647a';
-      ctx.beginPath();
-      ctx.arc(px + 8, y + 108, 6 + body.radius / 40, 0, Math.PI * 2);
-      ctx.fill();
+      circle(ctx, px + 8, y + 108, 6 + body.radius / 40, body.scanned ? cls.colors[1] : '#58647a');
       px += 26;
     }
   }
@@ -266,10 +275,7 @@ function drawVoyageStrip(ctx, state, x, y, w, h) {
     const found = native.filter((c) => state.codex[c.id]).length;
     text(ctx, `${found}/${native.length} native kinds found`, cx, y + 116, { size: 11, color: found ? COLORS.amberSoft : COLORS.dim });
     native.forEach((c, k) => {
-      ctx.fillStyle = state.codex[c.id] ? c.colors[1] : 'rgba(255,255,255,0.12)';
-      ctx.beginPath();
-      ctx.arc(cx + 5 + k * 13, y + 131, 4.5, 0, Math.PI * 2);
-      ctx.fill();
+      circle(ctx, cx + 5 + k * 13, y + 131, 4.5, state.codex[c.id] ? c.colors[1] : 'rgba(255,255,255,0.12)');
     });
   });
 }

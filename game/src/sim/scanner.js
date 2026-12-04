@@ -1,6 +1,5 @@
-// The survey scanner and the probes. Hold SPACE near an uncharted body to scan it: the arc fills,
-// the body is charted, and it pays DATA scaled by novelty (first of its class pays triple) and by
-// the region's yield. A charted body may show surface sites; P sends a probe to the nearest one.
+// Scanner and probes: scans pay DATA by novelty (first of a class x3) and region yield; probes
+// resolve surface sites.
 import { NOVELTY, SCAN } from '../config.js';
 import { BODY_CLASS_BY_ID } from '../data/bodyClasses.js';
 import { ANOMALY_BY_ID } from '../data/anomalies.js';

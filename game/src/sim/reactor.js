@@ -1,6 +1,4 @@
-// The Cognition Reactor: the game's inverted convention. There are no fuel stations. DATA from
-// scans and probes is burned here into FUEL, at the reactor's tier ratio. Burn too much and you
-// cannot afford upgrades; burn too little and you are stranded.
+// The Cognition Reactor, the inverted rule: no fuel stations, survey DATA is burned into FUEL.
 import { REACTOR } from '../config.js';
 import { shipStats } from './shipStats.js';
 import { addLog } from './logbook.js';

@@ -1,5 +1,4 @@
-// The survey ship Tallyhand: a tuning-fork hull, two forward prongs cradling a scanner dish, a
-// long spine and twin drive nacelles. Drawn with paths so it reads at 20 px and at 300 px.
+// The survey ship Tallyhand: a split-prong hull cradling a scanner dish, twin drive nacelles.
 
 /** Draw the ship centred at (x, y), nose along `angle`, `scale` 1 = 36 px long. */
 export function drawShip(ctx, x, y, angle, scale, opts = {}) {

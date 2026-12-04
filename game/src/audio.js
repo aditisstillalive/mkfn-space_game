@@ -1,6 +1,4 @@
-// Sound, synthesised live with WebAudio (no sound files): a filtered-noise thruster rumble that
-// follows the throttle, a rising scan tone, chimes for discoveries (a brighter chord for a first of
-// its kind), a sweep for jumps and a thud for impacts. Starts on the first key or click.
+// Synthesised WebAudio sound: thruster rumble, scan tone, discovery chimes, jump sweep, impacts.
 
 export function createAudio() {
   let ctx = null;

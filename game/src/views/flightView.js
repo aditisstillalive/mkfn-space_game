@@ -1,7 +1,5 @@
-// The flight screen: the current system seen from the ship's camera. Draws the backdrop, orbits,
-// asteroid belt, star, worlds with their surface sites, probes, the ship with its exhaust, trail
-// and velocity vector, the scan beam and progress arc, and the console around it: telemetry,
-// log, contracts, system minimap and the discovery card.
+// The flight screen: the system from the ship's camera (star, worlds, belt, probes, ship, scan
+// beam) and the console around it: telemetry, goal, log, contracts, minimap, discovery card.
 import { VIEW, SYSTEM_RADIUS } from '../config.js';
 import { BODY_CLASS_BY_ID } from '../data/bodyClasses.js';
 import { ANOMALY_BY_ID } from '../data/anomalies.js';
@@ -21,7 +19,7 @@ import { drawStatusRail, RAIL_HEIGHT } from '../ui/statusRail.js';
 import { drawLogPanel } from '../ui/logPanel.js';
 import { drawContractsPanel } from '../ui/contractsPanel.js';
 import { drawDiscoveryCard } from '../ui/discoveryCard.js';
-import { COLORS, FONT, keycap, panel, text } from '../ui/widgets.js';
+import { COLORS, FONT, circle, keycap, panel, text } from '../ui/widgets.js';
 
 const CENTER = { x: 478, y: 430 };
 const SIDE_X = 962;
@@ -59,25 +57,16 @@ export function drawFlight(ctx, state, view, time) {
   const sun = toScreen(0, 0);
   // Gravity well and system edge.
   ctx.setLineDash([6, 8]);
-  ctx.strokeStyle = insideWell(state) ? 'rgba(255,120,80,0.45)' : 'rgba(255,176,32,0.25)';
   ctx.lineWidth = 1;
-  ctx.beginPath();
-  ctx.arc(sun.x, sun.y, GRAVITY_WELL * zoom, 0, Math.PI * 2);
-  ctx.stroke();
-  ctx.strokeStyle = 'rgba(143,196,255,0.18)';
-  ctx.beginPath();
-  ctx.arc(sun.x, sun.y, SYSTEM_RADIUS * zoom, 0, Math.PI * 2);
-  ctx.stroke();
+  circle(ctx, sun.x, sun.y, GRAVITY_WELL * zoom, null, insideWell(state) ? 'rgba(255,120,80,0.45)' : 'rgba(255,176,32,0.25)');
+  circle(ctx, sun.x, sun.y, SYSTEM_RADIUS * zoom, null, 'rgba(143,196,255,0.18)');
   ctx.setLineDash([]);
   const wellLabel = toScreen(0, -GRAVITY_WELL - 30);
   text(ctx, 'GRAVITY WELL · JUMPS FROM INSIDE COST +50% FUEL', wellLabel.x, wellLabel.y, { size: 10, align: 'center', color: 'rgba(255,176,32,0.6)' });
 
   // Orbits.
   for (const body of system.bodies) {
-    ctx.strokeStyle = body.scanned ? 'rgba(125,255,207,0.16)' : 'rgba(180,200,230,0.12)';
-    ctx.beginPath();
-    ctx.arc(sun.x, sun.y, body.orbit * zoom, 0, Math.PI * 2);
-    ctx.stroke();
+    circle(ctx, sun.x, sun.y, body.orbit * zoom, null, body.scanned ? 'rgba(125,255,207,0.16)' : 'rgba(180,200,230,0.12)');
   }
   if (system.belt) drawBelt(ctx, system, toScreen, zoom, time);
   drawStar(ctx, system.star, sun.x, sun.y, system.star.radius * zoom, time);
@@ -87,10 +76,7 @@ export function drawFlight(ctx, state, view, time) {
 
   for (const probe of state.probesInFlight) {
     const p = toScreen(probe.x, probe.y);
-    ctx.fillStyle = COLORS.violet;
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, 3.5, 0, Math.PI * 2);
-    ctx.fill();
+    circle(ctx, p.x, p.y, 3.5, COLORS.violet);
     ctx.strokeStyle = 'rgba(216,166,255,0.5)';
     ctx.beginPath();
     ctx.moveTo(p.x, p.y);
@@ -188,11 +174,8 @@ function drawWorld(ctx, state, body, toScreen, zoom, time, stats) {
       const sy = s.y + Math.sin(site.angle) * r * 0.62 * 0.8 + site.lat * r * 0.3;
       if (site.probed) drawSiteGlyph(ctx, ANOMALY_BY_ID[site.anomaly], sx, sy, Math.max(6, r * 0.16), time);
       else {
-        ctx.strokeStyle = `rgba(216,166,255,${0.5 + 0.5 * Math.sin(time * 5)})`;
         ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.arc(sx, sy, 5 + Math.sin(time * 5) * 2, 0, Math.PI * 2);
-        ctx.stroke();
+        circle(ctx, sx, sy, 5 + Math.sin(time * 5) * 2, null, `rgba(216,166,255,${0.5 + 0.5 * Math.sin(time * 5)})`);
         ctx.fillStyle = COLORS.violet;
         ctx.fillRect(sx - 1.5, sy - 1.5, 3, 3);
       }
@@ -203,10 +186,7 @@ function drawWorld(ctx, state, body, toScreen, zoom, time, stats) {
   const distance = Math.hypot(p.x - ship.x, p.y - ship.y) - body.radius;
   if (!body.scanned && distance < stats.scanRange * 2.2) {
     ctx.setLineDash([3, 6]);
-    ctx.strokeStyle = distance < stats.scanRange ? 'rgba(125,255,207,0.55)' : 'rgba(125,255,207,0.2)';
-    ctx.beginPath();
-    ctx.arc(s.x, s.y, (body.radius + stats.scanRange) * zoom, 0, Math.PI * 2);
-    ctx.stroke();
+    circle(ctx, s.x, s.y, (body.radius + stats.scanRange) * zoom, null, distance < stats.scanRange ? 'rgba(125,255,207,0.55)' : 'rgba(125,255,207,0.2)');
     ctx.setLineDash([]);
   }
   // Label.
@@ -261,10 +241,7 @@ function drawScanBeam(ctx, state, s, toScreen, zoom, time) {
   }
   // Progress arc.
   ctx.lineWidth = 5;
-  ctx.strokeStyle = 'rgba(125,255,207,0.2)';
-  ctx.beginPath();
-  ctx.arc(b.x, b.y, k + 9, 0, Math.PI * 2);
-  ctx.stroke();
+  circle(ctx, b.x, b.y, k + 9, null, 'rgba(125,255,207,0.2)');
   ctx.strokeStyle = COLORS.teal;
   ctx.beginPath();
   ctx.arc(b.x, b.y, k + 9, -Math.PI / 2, -Math.PI / 2 + progress * Math.PI * 2);
@@ -296,12 +273,9 @@ function drawPopups(ctx, state, toScreen, zoom) {
   for (const popup of state.popups ?? []) {
     const p = toScreen(popup.x, popup.y);
     const k = popup.age / 3;
-    ctx.strokeStyle = popup.color;
     ctx.globalAlpha = Math.max(0, 1 - k * 2.2);
     ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.arc(p.x, p.y + popup.ring * zoom, (popup.ring + popup.age * 260) * zoom, 0, Math.PI * 2);
-    ctx.stroke();
+    circle(ctx, p.x, p.y + popup.ring * zoom, (popup.ring + popup.age * 260) * zoom, null, popup.color);
     ctx.globalAlpha = Math.max(0, 1 - k * k);
     text(ctx, popup.label, p.x, p.y - 14 - popup.age * 26, { size: 15, weight: 'bold', align: 'center', color: popup.color });
     ctx.globalAlpha = 1;
@@ -367,29 +341,17 @@ function drawMinimap(ctx, state, system, x, y, w, h, time) {
   const cx = x + w / 2;
   const cy = y + 22 + (h - 50) / 2;
   const scale = (h - 60) / 2 / SYSTEM_RADIUS;
-  ctx.fillStyle = system.star.glow;
-  ctx.beginPath();
-  ctx.arc(cx, cy, 5, 0, Math.PI * 2);
-  ctx.fill();
+  circle(ctx, cx, cy, 5, system.star.glow);
   if (system.belt) {
-    ctx.strokeStyle = 'rgba(160,140,120,0.45)';
     ctx.lineWidth = Math.max(2, system.belt.width * scale);
-    ctx.beginPath();
-    ctx.arc(cx, cy, system.belt.radius * scale, 0, Math.PI * 2);
-    ctx.stroke();
+    circle(ctx, cx, cy, system.belt.radius * scale, null, 'rgba(160,140,120,0.45)');
   }
   ctx.lineWidth = 1;
   for (const body of system.bodies) {
-    ctx.strokeStyle = 'rgba(180,200,230,0.15)';
-    ctx.beginPath();
-    ctx.arc(cx, cy, body.orbit * scale, 0, Math.PI * 2);
-    ctx.stroke();
+    circle(ctx, cx, cy, body.orbit * scale, null, 'rgba(180,200,230,0.15)');
     const p = bodyPosition(body);
     const cls = BODY_CLASS_BY_ID[body.classId];
-    ctx.fillStyle = body.scanned ? cls.colors[1] : '#58647a';
-    ctx.beginPath();
-    ctx.arc(cx + p.x * scale, cy + p.y * scale, Math.max(2.5, body.radius * scale * 2.2), 0, Math.PI * 2);
-    ctx.fill();
+    circle(ctx, cx + p.x * scale, cy + p.y * scale, Math.max(2.5, body.radius * scale * 2.2), body.scanned ? cls.colors[1] : '#58647a');
     if (!body.scanned) text(ctx, '?', cx + p.x * scale + 6, cy + p.y * scale - 4, { size: 10, color: COLORS.amberSoft, weight: 'bold' });
   }
   const s = state.ship;

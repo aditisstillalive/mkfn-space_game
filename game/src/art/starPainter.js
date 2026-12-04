@@ -1,5 +1,4 @@
-// Stars at the centre of each system: a layered corona, a granulated disc, diffraction spikes,
-// and for pulsars two sweeping beams.
+// System stars: layered corona, granulated disc, diffraction spikes, pulsar beams.
 import { createNoise } from '../sim/random.js';
 
 const discs = new Map();

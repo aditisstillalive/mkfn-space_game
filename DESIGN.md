@@ -18,9 +18,17 @@ DATA is also what upgrades the ship, so every scan is a choice: burn it to move,
    a ship silhouette of its own (split-prong survey hull with a scanner dish), diegetic amber UI.
 5. Structure: one job per file under game/src (sim/, data/, art/, views/).
 
-## Four shots
-1. cover — flight, mid-voyage (day ~90, region 3): ship mid-burn beside a ringed giant, scan arc
-   locked, a discovery card for a first-of-kind body, full log, contracts, minimap, mechanic banner.
-2. chart — 64 systems in 5 regions, voyage route drawn, jump plotted with its FUEL/DAY cost.
-3. hangar — ship schematic, 12 modules x 3 tiers, stats, contracts board.
-4. codex — 36 body classes + 20 anomaly kinds as rendered thumbnails, found vs unknown, yield chart.
+## Four shots (seed 7, four moments of one voyage)
+1. cover (day ~240, The Hollows) — ship mid-burn beside a ringed giant, scan decode ~70%, a
+   first-of-kind card, GOAL chip pointing east, captain's log, contracts, minimap.
+2. chart (day ~168, just after a jump) — 64 systems in 5 regions, route flown, every reachable star
+   priced in FUEL/days, next jump plotted, a legend naming each ring's colour, captain's log.
+3. hangar (day ~83, Amber Drift) — schematic, 12 modules x 3 tiers, and the economics ledger: where
+   DATA went, what the drive and tank reach, life support left, the Lantern's price from here.
+4. codex (day ~295, at the Lantern) — 36 classes + 20 anomaly kinds, yields by region, and a
+   discovery-only log.
+
+## Balance (autopilot in shots.js, playToEnd)
+The autopilot flies between worlds (each hop's seconds and burns are charged), surveys everything,
+installs all 12 modules and heads for the Lantern. Over 200 seeds 199 reach it, median day 335
+(276..421) with a median 106 days of life support to spare; seed 7 arrives on day 296 of 415.

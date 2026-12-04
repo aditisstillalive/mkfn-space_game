@@ -1,8 +1,5 @@
-// Procedural planet surfaces: each body is painted pixel by pixel onto its own small canvas, a
-// sphere sampled through 3D value noise in one of 14 styles (bands, storms, continents, oceans,
-// craters, dunes, ice cracks, lava, plates, canyons, crystal facets, twilight eyes, shattered
-// halves, the Lantern), lit from the left. Callers rotate the canvas so the lit side faces the
-// star. Results are cached by body id and size.
+// Procedural planets: a noise-sampled sphere in one of 14 surface styles (bands, continents,
+// craters, ice cracks, lava, rings...), lit from the star and cached by body and size.
 import { createNoise, createRandom } from '../sim/random.js';
 import { BODY_CLASS_BY_ID } from '../data/bodyClasses.js';
 

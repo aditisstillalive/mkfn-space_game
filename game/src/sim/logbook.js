@@ -1,5 +1,4 @@
-// The captain's log: every discovery, jump, hazard and install lands here with its day stamp.
-// Kinds colour the line and pick its icon in ui/hud.js.
+// The captain's log: finds, jumps, hazards and installs by day; ui/logPanel.js draws it.
 
 export const LOG_KINDS = {
   discovery: { color: '#7dffcf', icon: '◆' },
@@ -13,7 +12,13 @@ export const LOG_KINDS = {
   ship: { color: '#c9d6e8', icon: '⚙' },
 };
 
+/** Entries kept: enough that the codex's discovery-only view still reaches back a few systems. */
+export const LOG_LIMIT = 160;
+
+/** The kinds that are finds, not ship's business: what the codex's discovery log shows. */
+export const DISCOVERY_KINDS = ['first', 'discovery', 'site', 'chart'];
+
 export function addLog(state, kind, text) {
   state.log.push({ day: Math.floor(state.day), kind, text });
-  if (state.log.length > 80) state.log.shift();
+  if (state.log.length > LOG_LIMIT) state.log.shift();
 }

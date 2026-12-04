@@ -1,5 +1,4 @@
-// Active survey contracts with their progress pips and DATA rewards; when the panel has room,
-// the next orders in the queue are listed dimmed beneath them.
+// Active contracts with progress pips and rewards, then the queued orders, dimmed.
 import { COLORS, panel, text } from './widgets.js';
 
 export function drawContractsPanel(ctx, state, x, y, w, h) {

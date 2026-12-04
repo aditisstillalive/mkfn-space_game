@@ -1,5 +1,4 @@
-// The title screen: the ship over a ringed world, the inverted rule stated plainly, the scope of
-// the chart, and New Voyage / Continue.
+// The title screen: the ship over a ringed world, the inverted rule, New Voyage / Continue.
 import { VIEW } from '../config.js';
 import { BODY_CLASSES } from '../data/bodyClasses.js';
 import { ANOMALIES } from '../data/anomalies.js';

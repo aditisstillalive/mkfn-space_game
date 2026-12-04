@@ -1,6 +1,4 @@
-// The hangar: the Tallyhand's schematic with callouts, the 12 modules and their three tiers, what
-// each install costs in DATA and days, and the ship's live numbers. DATA spent here is DATA the
-// reactor cannot burn: the core trade of the game, made visible.
+// The hangar: ship schematic, 12 modules x 3 tiers priced in DATA and days, and the ledger.
 import { VIEW } from '../config.js';
 import { MODULES } from '../data/modules.js';
 import { paintBackdrop } from '../art/backdrop.js';
@@ -9,8 +7,8 @@ import { shipStats, installedTiers } from '../sim/shipStats.js';
 import { PROBE_COST } from '../sim/voyage.js';
 import { drawStatusRail, RAIL_HEIGHT } from '../ui/statusRail.js';
 import { drawContractsPanel } from '../ui/contractsPanel.js';
-import { drawLogPanel } from '../ui/logPanel.js';
-import { COLORS, button, panel, text } from '../ui/widgets.js';
+import { drawEconomicsPanel } from '../ui/economicsPanel.js';
+import { COLORS, button, circle, panel, text } from '../ui/widgets.js';
 
 const CALLOUTS = [
   { id: 'dish', x: 10, y: 0 },
@@ -60,10 +58,7 @@ export function drawHangar(ctx, state, view, time) {
     ctx.moveTo(px, py);
     ctx.lineTo(lx + (i % 2 === 0 ? -6 : 106), ly - 4);
     ctx.stroke();
-    ctx.fillStyle = tier > 0 ? COLORS.amber : COLORS.blue;
-    ctx.beginPath();
-    ctx.arc(px, py, 3, 0, Math.PI * 2);
-    ctx.fill();
+    circle(ctx, px, py, 3, tier > 0 ? COLORS.amber : COLORS.blue);
     text(ctx, mod.name.toUpperCase(), lx, ly, { size: 10, weight: 'bold', color: tier > 0 ? COLORS.amber : COLORS.blue });
     text(ctx, tier > 0 ? `MK${tier}` : 'STOCK', lx, ly + 13, { size: 10, color: COLORS.dim });
   });
@@ -112,6 +107,6 @@ export function drawHangar(ctx, state, view, time) {
   });
 
   drawContractsPanel(ctx, state, 12, RAIL_HEIGHT + 484, 576, VIEW.height - RAIL_HEIGHT - 494);
-  drawLogPanel(ctx, state, 600, RAIL_HEIGHT + 484, 672, VIEW.height - RAIL_HEIGHT - 494);
+  drawEconomicsPanel(ctx, state, 600, RAIL_HEIGHT + 484, 672, VIEW.height - RAIL_HEIGHT - 494);
   drawStatusRail(ctx, state, 'hangar', VIEW.width, time);
 }

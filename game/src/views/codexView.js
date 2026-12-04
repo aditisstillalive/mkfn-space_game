@@ -1,6 +1,4 @@
-// The codex: every body class (36) and surface anomaly (20) as a rendered plate. Found kinds show
-// their world, how many were charted and what the first one paid; unknown kinds are dark
-// silhouettes with the region they start in, a standing invitation to fly further.
+// The codex: 36 body classes and 20 anomaly kinds as plates, found or still unknown, and yields.
 import { VIEW, NOVELTY } from '../config.js';
 import { BODY_CLASSES } from '../data/bodyClasses.js';
 import { ANOMALIES } from '../data/anomalies.js';
@@ -10,7 +8,8 @@ import { paintBody } from '../art/planetPainter.js';
 import { drawSiteGlyph } from '../art/siteGlyph.js';
 import { drawStatusRail, RAIL_HEIGHT } from '../ui/statusRail.js';
 import { drawLogPanel } from '../ui/logPanel.js';
-import { COLORS, FONT, panel, text, wrapLines } from '../ui/widgets.js';
+import { DISCOVERY_KINDS } from '../sim/logbook.js';
+import { COLORS, FONT, circle, panel, text, wrapLines } from '../ui/widgets.js';
 
 export function drawCodex(ctx, state, view, time) {
   ctx.drawImage(paintBackdrop(777, '#4a2f6a', VIEW.width, VIEW.height), 0, 0);
@@ -35,10 +34,7 @@ export function drawCodex(ctx, state, view, time) {
         const g = ctx.createRadialGradient(mid, cy + 42, r * 0.85, mid, cy + 42, r * 1.3);
         g.addColorStop(0, cls.atmo);
         g.addColorStop(1, 'rgba(0,0,0,0)');
-        ctx.fillStyle = g;
-        ctx.beginPath();
-        ctx.arc(mid, cy + 42, r * 1.3, 0, Math.PI * 2);
-        ctx.fill();
+        circle(ctx, mid, cy + 42, r * 1.3, g);
       }
       ctx.drawImage(paintBody(cls.id, 1000 + i * 37, r), mid - r, cy + 42 - r, r * 2, r * 2);
       // Long class names take two lines rather than an ellipsis.
@@ -46,10 +42,7 @@ export function drawCodex(ctx, state, view, time) {
       lines.forEach((line, k) => text(ctx, line, mid, cy + (lines.length > 1 ? 85 : 92) + k * 11, { size: 10, align: 'center', weight: 'bold', color: COLORS.ink, maxWidth: cw - 4 }));
       text(ctx, `x${count} · ${cls.data} base`, mid, cy + 107, { size: 9, align: 'center', color: COLORS.teal });
     } else {
-      ctx.fillStyle = '#121a28';
-      ctx.beginPath();
-      ctx.arc(mid, cy + 42, r, 0, Math.PI * 2);
-      ctx.fill();
+      circle(ctx, mid, cy + 42, r, '#121a28');
       ctx.strokeStyle = `${REGIONS[cls.region].tint}55`;
       ctx.setLineDash([3, 4]);
       ctx.stroke();
@@ -76,7 +69,7 @@ export function drawCodex(ctx, state, view, time) {
   });
 
   drawYieldChart(ctx, state, 12, py + ph + 8, 600, VIEW.height - (py + ph + 8) - 10);
-  drawLogPanel(ctx, state, 624, py + ph + 8, VIEW.width - 632, VIEW.height - (py + ph + 8) - 10, 'DISCOVERY LOG');
+  drawLogPanel(ctx, state, 624, py + ph + 8, VIEW.width - 632, VIEW.height - (py + ph + 8) - 10, 'DISCOVERY LOG', DISCOVERY_KINDS);
   drawStatusRail(ctx, state, 'codex', VIEW.width, time);
 }
 

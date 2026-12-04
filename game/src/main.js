@@ -1,6 +1,4 @@
-// Boot: size the canvas to the window (the game draws on a 1280x800 logical screen, letterboxed),
-// wire input and sound to the controller, and run the frame loop. ?shot=<name>&seed=N stages a
-// screenshot scene instead (see shots.js) and sets window.__shotReady when it is painted.
+// Boot: letterbox the 1280x800 canvas, wire input and sound, run the loop; ?shot= stages a scene.
 import { VIEW } from './config.js';
 import { createInput } from './input.js';
 import { createAudio } from './audio.js';

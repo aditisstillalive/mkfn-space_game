@@ -1,5 +1,4 @@
-// Keyboard and mouse: held keys for flight, one-shot presses for actions, and the mouse mapped
-// into the 1280x800 logical screen for clicks, hover and the zoom wheel.
+// Keyboard and mouse: held keys, one-shot presses, and clicks mapped to the 1280x800 screen.
 import { VIEW } from './config.js';
 
 export function createInput(canvas, layout) {

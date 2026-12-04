@@ -1,5 +1,4 @@
-// Ship modules for the Tallyhand (game/data/modules.tsv): 12 modules, 3 tiers each. Each tier costs
-// DATA and days in the hangar, and replaces one number that sim/shipStats.js reads.
+// Ship modules (data/modules.tsv): 12 modules x 3 tiers, each replacing a number in shipStats.js.
 import { loadTable } from './tableLoader.js';
 
 export const MODULES = await loadTable('modules.tsv');

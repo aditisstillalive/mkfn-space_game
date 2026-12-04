@@ -1,5 +1,4 @@
-// Seeded randomness and value noise: the whole galaxy, every planet surface and every name
-// grows from one 32-bit seed, so the same seed is the same voyage.
+// Seeded randomness and value noise: one 32-bit seed grows the whole voyage.
 
 /** mulberry32: a small, fast, seeded generator returning floats in [0, 1). */
 export function createRandom(seed) {
@@ -28,16 +27,6 @@ export function createRandom(seed) {
       return list[list.length - 1];
     },
   };
-}
-
-/** A stable 32-bit hash of a string, for seeding a body's surface from its id. */
-export function hashString(text) {
-  let h = 2166136261;
-  for (let i = 0; i < text.length; i += 1) {
-    h ^= text.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
-  return h >>> 0;
 }
 
 /** 3D value noise with smooth interpolation, built on a seeded permutation lattice. */

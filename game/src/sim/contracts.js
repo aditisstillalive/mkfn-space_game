@@ -1,5 +1,4 @@
-// Survey contracts: a pool of 30 standing orders drawn per voyage from six templates. Three are
-// active at once; finishing one pays DATA (which the reactor can burn) and the next one posts.
+// Survey contracts: 30 standing orders per voyage, three active at once, each paying DATA.
 import { BODY_CLASSES } from '../data/bodyClasses.js';
 import { REGIONS } from '../data/regions.js';
 import { createRandom } from './random.js';

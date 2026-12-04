@@ -1,0 +1,6 @@
+id	name	yield	hazard	tint	from	to
+0	The Shallows	1.0	0.0	#5fa8ff	0.0	0.2
+1	Amber Drift	1.25	0.15	#ffb35c	0.2	0.4
+2	Glasswind Reach	1.5	0.3	#6fffd8	0.4	0.6
+3	The Hollows	1.8	0.45	#d58cff	0.6	0.8
+4	Lantern Deep	2.2	0.6	#ffe08a	0.8	1.01

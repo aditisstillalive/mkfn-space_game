@@ -1,6 +1,4 @@
-// Content tables live as tab-separated files in game/data/ (one row per world class, anomaly or
-// module). This reads one at module load: numbers become numbers, a|b|c becomes a list, empty
-// cells become null.
+// Loads a tab-separated content table from game/data/: numbers, a|b|c lists, empty cells null.
 
 function cell(raw) {
   if (raw === '') return null;

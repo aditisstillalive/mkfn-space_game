@@ -1,5 +1,4 @@
-// Exhaust, sparks and scan motes: short-lived points in world space, so thrust leaves a visible
-// plume that drifts with the ship's momentum, and an impact throws sparks.
+// Exhaust and impact sparks: short-lived points in world space that drift with the ship.
 
 export function createParticles() {
   return { list: [] };

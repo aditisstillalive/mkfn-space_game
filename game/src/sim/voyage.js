@@ -1,6 +1,4 @@
-// One voyage of the survey ship Tallyhand: the whole game state, how it starts, how modules are
-// installed in the hangar, and how it ends (the Lantern reached, the hull lost, life support out,
-// or adrift with an empty tank and nothing left to burn).
+// One voyage: the game state, its start, hangar installs, how it ends, and save/load.
 import { generateGalaxy } from './galaxy.js';
 import { createContracts } from './contracts.js';
 import { shipStats, raiseModuleTier } from './shipStats.js';
@@ -30,7 +28,7 @@ export function createVoyage(seed) {
     events: [],
     fx: { jumpFlash: 0, hit: 0, reactorPulse: 0, chartPing: 0 },
     hazardCooldown: 0,
-    stats: { scans: 0, sites: 0, jumps: 0, distance: 0, flown: 0, dataEarned: 30, dataBurned: 0, fuelBurned: 0 },
+    stats: { scans: 0, sites: 0, jumps: 0, distance: 0, flown: 0, dataEarned: 30, dataBurned: 0, dataOnModules: 0, dataOnProbes: 0, fuelBurned: 0 },
     ending: null,
     strandedFor: 0,
   };
@@ -47,6 +45,7 @@ export function installModule(state, moduleId) {
   const cost = mod.cost[tier];
   if (state.data < cost) return false;
   state.data -= cost;
+  state.stats.dataOnModules = (state.stats.dataOnModules ?? 0) + cost;
   state.day += mod.days[tier];
   raiseModuleTier(state, moduleId);
   addLog(state, 'ship', `Installed ${mod.name} Mk${tier + 1} (−${cost} DATA, ${mod.days[tier]} d)`);
@@ -60,6 +59,7 @@ export const PROBE_COST = 10;
 export function fabricateProbe(state) {
   if (state.ship.probes >= shipStats(state).probes || state.data < PROBE_COST) return false;
   state.data -= PROBE_COST;
+  state.stats.dataOnProbes = (state.stats.dataOnProbes ?? 0) + PROBE_COST;
   state.day += 0.5;
   state.ship.probes += 1;
   addLog(state, 'ship', `Fabricated a probe (−${PROBE_COST} DATA)`);

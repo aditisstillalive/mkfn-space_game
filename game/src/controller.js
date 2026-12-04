@@ -1,5 +1,4 @@
-// The game controller: which screen is up, what each key and click does there, and the fixed-step
-// update of the voyage while flying. main.js owns the loop; shots.js drives this same controller.
+// The game controller: current screen, key and click handling, and the fixed-step flight update.
 import { STEP } from './config.js';
 import { createVoyage, checkEnding, installModule, fabricateProbe, saveVoyage, loadVoyage, clearVoyage } from './sim/voyage.js';
 import { stepFlight } from './sim/flight.js';

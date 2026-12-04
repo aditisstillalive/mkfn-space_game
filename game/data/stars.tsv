@@ -1,0 +1,8 @@
+id	name	color	glow	radius	radiation	weight	region
+yellow	Yellow Dwarf	#ffe7a0	#ffbb44	120	0	8	0
+orange	Orange Dwarf	#ffc07a	#ff8a33	105	0	8	0
+red	Red Dwarf	#ff8a6a	#ff4422	85	0	9	0
+white	White Star	#f4f8ff	#a9c6ff	135	2	5	1
+blue	Blue Giant	#cfe0ff	#5a8cff	170	5	3	2
+pulsar	Pulsar	#e8fbff	#55e0ff	40	9	2	2
+violet	Violet Remnant	#f0d6ff	#b05cff	95	4	3	3

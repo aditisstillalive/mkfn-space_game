@@ -1,6 +1,4 @@
-// The Fold Drive: jumping between systems on the chart. A jump costs FUEL and DAYS by distance,
-// limited by the drive's range, and costs half again if the ship folds from inside its star's
-// gravity well: fly out first (spending thrust fuel) or pay at the drive. Every route is a sum.
+// The Fold Drive: jumps cost FUEL and DAYS by distance, +50% FUEL from inside a gravity well.
 import { JUMP } from '../config.js';
 import { REGIONS } from '../data/regions.js';
 import { shipStats } from './shipStats.js';

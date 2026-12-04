@@ -1,5 +1,4 @@
-// Icons for surface anomalies: a framed hexagon with each kind's own mark inside, coloured by
-// what the site does (chart fragments cyan, fuel amber, hull blue, probes violet, data teal).
+// Surface anomaly icons: a hexagon with each kind's mark, coloured by what the site does.
 
 const EFFECT_COLORS = { chart: '#9df0ff', fuel: '#ffb35c', hull: '#8fc4ff', probe: '#d8a6ff', blueprint: '#ffe08a', data: '#7dffcf' };
 

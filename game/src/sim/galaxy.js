@@ -1,7 +1,5 @@
-// Galaxy generation: 64 star systems on a 2200 x 1300 chart, from the home star on the left to the
-// Lantern on the right. A meandering spine of systems guarantees a route exists at the starting
-// jump range; the rest scatter around it. Some systems start hidden and only appear when a chart
-// fragment (a wreck, a beacon, a monolith) reveals them: discoveries redraw the map.
+// Galaxy generation: 64 systems from Harbour to the Lantern along a guaranteed spine, some hidden
+// until a chart fragment reveals them.
 import { createRandom } from './random.js';
 import { starName, bodyName } from './names.js';
 import { BODY_CLASSES, BODY_CLASS_BY_ID } from '../data/bodyClasses.js';
